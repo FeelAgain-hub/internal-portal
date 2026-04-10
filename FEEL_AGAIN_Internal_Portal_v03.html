@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEEL Again — Internal Portal v0.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --navy: #0F2B46; --navy2: #0D1F33; --navy3: #1A3A5C; --gold: #B8860B; --gold2: #D4A017; --gold3: #F0C040; --teal: #2A9D8F; --blue: #2563EB; --red: #C0392B; --amber: #D97706; --green: #16A34A; --purple: #7C3AED; --cyan: #0891B2; --white: #FFFFFF; --light: #F0F4F8; --light2: #E8EEF5; --text: #1A1A2E; --dim: #5A6478; --border: #D1D9E6; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Source Sans 3', sans-serif; background: var(--navy2); color: var(--white); line-height: 1.7; font-size: 13pt; }
+a { color: var(--gold2); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--gold3); }
+
+/* Language toggle */
+.lang-bar { position: fixed; top: 16px; right: 20px; z-index: 1000; display: flex; gap: 6px; background: rgba(15,43,70,0.95); border: 1px solid var(--gold); border-radius: 6px; padding: 4px 8px; }
+.lang-btn { background: none; border: none; color: var(--gold2); font-size: 12px; font-weight: 700; cursor: pointer; padding: 3px 8px; border-radius: 4px; font-family: 'Source Sans 3', sans-serif; transition: all 0.2s; }
+.lang-btn.active { background: var(--gold); color: var(--navy2); }
+.lang-btn:not(.active):hover { color: var(--white); }
+.en { display: none; } .ua { display: block; }
+body.en-mode .en { display: block; } body.en-mode .ua { display: none; }
+
+/* Navigation toggle button */
+.nav-toggle-btn { position: fixed; top: 56px; right: 20px; z-index: 999; background: rgba(15,43,70,0.95); border: 1px solid var(--gold); border-radius: 6px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--gold2); font-size: 16px; cursor: pointer; transition: all 0.2s; font-weight: 700; }
+.nav-toggle-btn:hover { background: rgba(212,160,23,0.1); color: var(--gold3); }
+
+/* Floating navigation sidebar */
+.nav-sidebar { position: fixed; left: 0; top: 0; width: 280px; height: 100vh; background: var(--navy2); border-right: 1px solid rgba(212,160,23,0.2); z-index: 998; overflow-y: auto; padding: 80px 16px 24px; transform: translateX(-100%); transition: transform 0.3s ease; }
+.nav-sidebar.open { transform: translateX(0); }
+.nav-section { margin-bottom: 28px; }
+.nav-section-title { font-size: 10pt; color: var(--gold2); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.nav-section ul { list-style: none; }
+.nav-section li { margin-bottom: 8px; }
+.nav-section a { font-size: 11pt; color: #94a3b8; transition: color 0.2s; display: block; padding: 4px 0; }
+.nav-section a:hover { color: var(--gold2); }
+
+/* Hero */
+.hero { text-align: center; padding: 80px 24px 60px; background: linear-gradient(180deg, #050A15 0%, var(--navy2) 100%); border-bottom: 1px solid rgba(212,160,23,0.2); }
+.logo { margin-bottom: 24px; }
+.logo svg { width: 120px; height: 120px; }
+.hero-desc { max-width: 700px; margin: 24px auto 0; font-size: 12.5pt; color: #94a3b8; line-height: 1.8; }
+.version-badge { display: inline-block; margin-top: 16px; padding: 8px 16px; border: 1px solid rgba(212,160,23,0.4); border-radius: 6px; font-size: 10pt; color: var(--gold2); font-family: 'JetBrains Mono', monospace; font-weight: 600; letter-spacing: 0.5px; }
+
+/* Sections */
+.container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 60px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.section-title { font-size: 18pt; font-weight: 300; color: var(--gold2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 2px; }
+.section-title a { color: var(--gold2); }
+.section-title a:hover { color: var(--gold3); }
+.section-subtitle { font-size: 10pt; color: #64748b; margin-bottom: 32px; }
+
+/* Disclaimer box */
+.disclaimer-box { background: rgba(255,255,255,0.02); border: 1px solid rgba(212,160,23,0.3); border-radius: 8px; padding: 20px; margin: 24px 0 40px; font-size: 11pt; line-height: 1.8; color: #94a3b8; }
+
+/* Executive summary highlight card */
+.exec-highlight { background: rgba(212,160,23,0.08); border-left: 4px solid var(--gold2); border-radius: 8px; padding: 28px; margin-bottom: 24px; font-size: 13pt; line-height: 1.8; color: var(--white); }
+
+/* 2x2 Card grid */
+.card-grid-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.bullet-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 24px; }
+.bullet-card h4 { font-size: 13pt; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.bullet-card h4 a { color: var(--white); }
+.bullet-card h4 a:hover { color: var(--gold2); }
+.bullet-card p { font-size: 11pt; color: #94a3b8; line-height: 1.6; }
+.bullet-card .note { font-size: 9pt; color: #64748b; margin-top: 8px; font-style: italic; }
+
+/* Stakeholder cards */
+.stake-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 24px; border-top: 3px solid var(--gold2); }
+.stake-card h4 { font-size: 13pt; font-weight: 700; color: var(--gold2); margin-bottom: 10px; }
+.stake-card p { font-size: 11pt; color: #c8d0dc; line-height: 1.7; }
+
+/* Impact pyramid */
+.pyramid-wrap { max-width: 700px; margin: 0 auto 32px; }
+.pyramid-level { display: flex; align-items: stretch; margin-bottom: 2px; }
+.pyramid-label { flex-shrink: 0; width: 40px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10pt; color: var(--gold2); font-weight: 700; }
+.pyramid-bar { flex: 1; border-radius: 4px; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pyramid-bar .p-title { font-size: 11pt; font-weight: 700; color: var(--white); }
+.pyramid-bar .p-desc { font-size: 10pt; color: rgba(255,255,255,0.7); text-align: right; }
+.pyr-1 { background: linear-gradient(90deg, rgba(212,160,23,0.35), rgba(212,160,23,0.15)); border-left: 3px solid var(--gold2); }
+.pyr-2 { background: linear-gradient(90deg, rgba(212,160,23,0.28), rgba(212,160,23,0.10)); border-left: 3px solid var(--gold2); margin-left: 24px; }
+.pyr-3 { background: linear-gradient(90deg, rgba(212,160,23,0.22), rgba(212,160,23,0.08)); border-left: 3px solid var(--gold2); margin-left: 48px; }
+.pyr-4 { background: linear-gradient(90deg, rgba(212,160,23,0.16), rgba(212,160,23,0.05)); border-left: 3px solid var(--gold2); margin-left: 72px; }
+.pyr-5 { background: linear-gradient(90deg, rgba(212,160,23,0.12), rgba(212,160,23,0.03)); border-left: 3px solid var(--gold2); margin-left: 96px; }
+.pyr-6 { background: linear-gradient(90deg, rgba(212,160,23,0.08), rgba(212,160,23,0.02)); border-left: 3px solid var(--gold2); margin-left: 120px; }
+.pyramid-footer { text-align: center; margin-top: 16px; font-size: 10.5pt; color: #64748b; padding: 12px; border: 1px solid rgba(212,160,23,0.15); border-radius: 6px; }
+
+/* Document grid */
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.doc-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 24px; transition: all 0.2s; }
+.doc-card:hover { border-color: var(--gold); background: rgba(212,160,23,0.05); }
+.doc-card .doc-num { font-family: 'JetBrains Mono', monospace; font-size: 10pt; color: var(--gold2); font-weight: 700; margin-bottom: 6px; }
+.doc-card h3 { font-size: 13pt; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.doc-card p { font-size: 11pt; color: #94a3b8; margin-bottom: 12px; line-height: 1.6; }
+.doc-card .doc-link { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.doc-card .cross-refs { font-size: 9pt; color: #64748b; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+.cross-ref-tag { display: inline-block; margin-right: 8px; }
+.cross-ref-tag a { color: #64748b; }
+.cross-ref-tag a:hover { color: var(--gold2); }
+
+/* Live tools */
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.tool-card { background: rgba(0,245,255,0.03); border: 1px solid rgba(0,245,255,0.15); border-radius: 8px; padding: 24px; text-align: center; transition: all 0.2s; }
+.tool-card:hover { border-color: var(--cyan); background: rgba(0,245,255,0.08); }
+.tool-card h3 { font-size: 13pt; color: var(--cyan); margin-bottom: 8px; }
+.tool-card p { font-size: 11pt; color: #94a3b8; margin-bottom: 12px; }
+.tool-card .status { font-family: 'JetBrains Mono', monospace; font-size: 10pt; padding: 3px 10px; border-radius: 4px; }
+.status-live { background: rgba(22,163,74,0.2); color: var(--green); }
+.status-dev { background: rgba(217,119,6,0.2); color: var(--amber); }
+
+/* Roles */
+.role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.role-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 24px; border-top: 3px solid var(--teal); }
+.role-card h3 { font-size: 13pt; color: var(--teal); margin-bottom: 4px; }
+.role-card .role-org { font-size: 10pt; color: #64748b; font-family: 'JetBrains Mono', monospace; margin-bottom: 4px; }
+.role-card .role-scope { font-size: 10pt; color: var(--gold2); font-family: 'JetBrains Mono', monospace; margin-bottom: 12px; }
+.role-card .role-scope a { color: var(--gold2); }
+.role-card .role-scope a:hover { color: var(--gold3); text-decoration: underline; }
+.role-card p { font-size: 11pt; color: #94a3b8; line-height: 1.6; margin-bottom: 12px; }
+.role-budget-line { font-size: 10pt; color: var(--gold2); font-family: 'JetBrains Mono', monospace; margin-top: 8px; font-weight: 600; }
+
+/* Feature list for What's Next */
+.feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.feature-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 16px; }
+.feature-card h4 { font-size: 11pt; color: #94a3b8; font-weight: 400; margin-bottom: 4px; }
+.feature-card .status { font-family: 'JetBrains Mono', monospace; font-size: 9pt; color: #475569; }
+
+/* Section feedback */
+.section-feedback { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 20px; margin-top: 32px; }
+.section-feedback h4 { font-size: 12pt; color: var(--gold2); margin-bottom: 12px; }
+.fb-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+.fb-row textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 10px 12px; color: var(--white); font-family: 'Source Sans 3', sans-serif; font-size: 10pt; min-height: 60px; resize: vertical; }
+.fb-row textarea:focus { outline: none; border-color: var(--gold); }
+.fb-row button { background: var(--gold); color: var(--navy2); border: none; padding: 10px 16px; border-radius: 4px; font-weight: 700; font-size: 10pt; cursor: pointer; transition: all 0.2s; font-family: 'JetBrains Mono', monospace; align-self: end; }
+.fb-row button:hover { background: var(--gold3); }
+
+/* Footer */
+.footer { text-align: center; padding: 40px 24px; font-size: 10pt; color: #475569; }
+
+@media (max-width: 768px) {
+  .nav-sidebar { width: 100%; }
+  .card-grid-2x2, .doc-grid, .tool-grid, .role-grid, .feature-grid { grid-template-columns: 1fr; }
+  .fb-row { grid-template-columns: 1fr; }
+  .logo svg { width: 90px; height: 90px; }
+  .hero { padding: 60px 16px 40px; }
+  .hero-desc { font-size: 11.5pt; }
+  .pyramid-level { flex-direction: column; }
+  .pyr-2, .pyr-3, .pyr-4, .pyr-5, .pyr-6 { margin-left: 0; }
+  .pyramid-label { width: auto; padding: 4px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <button class="lang-btn" onclick="document.body.classList.add('en-mode'); this.classList.add('active'); this.nextElementSibling.classList.remove('active');">EN</button>
+  <button class="lang-btn active" onclick="document.body.classList.remove('en-mode'); this.classList.add('active'); this.previousElementSibling.classList.remove('active');">UA</button>
+</div>
+
+<button class="nav-toggle-btn" onclick="toggleNav();">&#167;</button>
+
+<nav class="nav-sidebar" id="navSidebar">
+  <div class="nav-section">
+    <div class="nav-section-title"><span class="ua">Документи</span><span class="en">Documents</span></div>
+    <ul>
+      <li><a href="#doc1"><span class="ua">Doc 1 — Майстер</span><span class="en">Doc 1 — Master</span></a></li>
+      <li><a href="#doc2"><span class="ua">Doc 2 — Стратегія</span><span class="en">Doc 2 — Strategy</span></a></li>
+      <li><a href="#doc3"><span class="ua">Doc 3 — Операції</span><span class="en">Doc 3 — Operations</span></a></li>
+      <li><a href="#doc4"><span class="ua">Doc 4 — Дані</span><span class="en">Doc 4 — Data</span></a></li>
+      <li><a href="#doc5"><span class="ua">Doc 5 — Комунікації</span><span class="en">Doc 5 — Communications</span></a></li>
+      <li><a href="#tech"><span class="ua">Технічна архітектура</span><span class="en">Technical Architecture</span></a></li>
+    </ul>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title"><span class="ua">Інструменти</span><span class="en">Tools</span></div>
+    <ul>
+      <li><a href="https://dashboard-1q7.pages.dev" target="_blank"><span class="ua">Дашборд</span><span class="en">Dashboard</span></a></li>
+      <li><a href="#live"><span class="ua">Живі сервіси</span><span class="en">Live Services</span></a></li>
+      <li><a href="https://feelagain.me" target="_blank"><span class="ua">Сайт</span><span class="en">Site</span></a></li>
+    </ul>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title"><span class="ua">Розділи</span><span class="en">Sections</span></div>
+    <ul>
+      <li><a href="#stakeholders"><span class="ua">Технологічний міст</span><span class="en">Technology Bridge</span></a></li>
+      <li><a href="#architecture"><span class="ua">Архітектура</span><span class="en">Architecture</span></a></li>
+      <li><a href="#expertise"><span class="ua">Зони відповідальності</span><span class="en">Responsibility Zones</span></a></li>
+      <li><a href="#features"><span class="ua">Функціональність</span><span class="en">Features</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero">
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+      <path d="M 285.71 226.54 L 285.71 797.46 L 345.54 797.46 L 345.54 541.41 L 532.39 541.41 L 532.39 484.11 L 345.54 484.11 L 345.54 283.84 L 547.33 283.84 L 547.33 226.54 Z" fill="#FFFFFF"/>
+      <path d="M 407.41 226.54 L 407.41 797.46 L 467.24 797.46 L 467.24 541.41 L 654.09 541.41 L 654.09 484.11 L 467.24 484.11 L 467.24 283.84 L 669.03 283.84 L 669.03 226.54 Z" fill="#D4A017"/>
+      <path d="M 529.11 226.54 L 529.11 797.46 L 588.94 797.46 L 588.94 541.41 L 775.79 541.41 L 775.79 484.11 L 588.94 484.11 L 588.94 283.84 L 790.73 283.84 L 790.73 226.54 Z" fill="rgba(255,255,255,0.55)"/>
+      <path d="M 650.81 226.54 L 650.81 797.46 L 710.64 797.46 L 710.64 283.84 L 790.73 283.84 L 790.73 226.54 Z" fill="rgba(255,255,255,0.3)"/>
+      <text x="512" y="950" text-anchor="middle" fill="#D4A017" font-family="Source Sans 3, sans-serif" font-size="100" font-weight="700" letter-spacing="8">Again</text>
+    </svg>
+  </div>
+
+  <div class="hero-desc">
+    <span class="ua">Цифрова інфраструктура гуманітарної координації, моніторингу дотримання протоколів та моделей надання послуг, фінансового відстеження та супроводу за шляхом бенефіціара, із створенням набору відкритих даних в секторі MHPSS. Неконкурентна шина даних і платежів, побудована на принципах Whole Governance — на перехресті гуманітарного реагування, клінічної практики, фінтеху та сталого розвитку. Рамка: людський капітал та ментальний добробут. Інтегральний показник — вплив на ВВП.</span>
+    <span class="en">Digital infrastructure for humanitarian coordination, protocol compliance monitoring and service delivery models, financial tracking and beneficiary pathway support, with open dataset creation in the MHPSS sector. A non-competitive data and payment bus built on Whole Governance principles — at the intersection of humanitarian response, clinical practice, fintech, and sustainable development. Frame: human capital and mental wellbeing. Integrating KPI — GDP impact.</span>
+  </div>
+  <div class="version-badge">
+    <span class="ua">v0.3 — Внутрішній портал</span>
+    <span class="en">v0.3 — Internal Portal</span>
+  </div>
+</div>
+
+<!-- ═══════════ DISCLAIMER ═══════════ -->
+<div class="section">
+  <div class="container">
+    <div class="disclaimer-box">
+      <span class="ua"><strong>Примітка:</strong> Цей портал призначений виключно для внутрішньої команди та партнерів консорціуму FEEL Again. Матеріали є робочими документами в стадії розробки. Розповсюдження без погодження з координатором програми заборонено. Зворотний зв'язок вітається — саме для цього цей портал і створено.</span>
+      <span class="en"><strong>Note:</strong> This portal is intended exclusively for the internal team and consortium partners of FEEL Again. Materials are working documents in development. Distribution without programme coordinator approval is prohibited. Feedback is welcome — that's exactly why this portal exists.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ EXECUTIVE SUMMARY ═══════════ -->
+<div class="section" id="executive">
+  <div class="container">
+    <div class="section-title"><a href="#executive"><span class="ua">Що потрібно знати</span><span class="en">What You Need to Know</span></a></div>
+    <div class="section-subtitle"><span class="ua">Виконавче резюме</span><span class="en">Executive Summary</span></div>
+
+    <div class="exec-highlight">
+      <span class="ua"><strong>FEEL Again</strong> — гуманітарна програма, яка забезпечує рівний доступ до послуг психологічної реабілітації. Впливає на окремі особистості. Відновлює рівновагу суспільства. Драйвує секторальний розвиток. Має значний вплив на ВВП.</span>
+      <span class="en"><strong>FEEL Again</strong> — a humanitarian programme that empowers beneficiaries with equal access to psychological rehabilitation services. Impacts individuals. Restores societal balance. Drives sectoral development. Has significant GDP impact.</span>
+    </div>
+
+    <div class="card-grid-2x2">
+      <div class="bullet-card">
+        <h4><span class="ua"><a href="#architecture">6 розривів &#8594; 6 шарів &#8594; 5 каналів</a></span><span class="en"><a href="#architecture">6 gaps &#8594; 6 layers &#8594; 5 channels</a></span></h4>
+        <p><span class="ua">Identity, Session, Outcome, Payment, Reporting — цифрова шина між тими, хто потребує допомоги, і тими, хто здатен її надати. Спрощує цифруванням взаємодію «останньої милі» доставляння допомоги.</span><span class="en">Identity, Session, Outcome, Payment, Reporting — the digital bus between those who need help and those who can provide it. Simplifies last-mile help delivery through digitalization.</span></p>
+      </div>
+      <div class="bullet-card">
+        <h4><span class="ua"><a href="FEEL_AGAIN_Document_3_Operational_v1.html">3 кластери, 12 проєктів</a></span><span class="en"><a href="FEEL_AGAIN_Document_3_Operational_v1.html">3 clusters, 12 projects</a></span></h4>
+        <p><span class="ua">Платформа (A), Клініка (B), Інтеграція (C). Гуманітарний виклик, який драйвує розвиток зайнятості. Збільшує місткість сектору надавачів послуг шляхом поширення ефективного досвіду.</span><span class="en">Platform (A), Clinical (B), Integration (C). A humanitarian challenge that drives employment growth. Increases service provider sector capacity through effective practice dissemination.</span></p>
+      </div>
+      <div class="bullet-card">
+        <h4><span class="ua">Бюджет: $1,945K</span><span class="en">Budget: $1,945K</span></h4>
+        <p><span class="ua">Unified Program Matrix. Вартість для держави: $0.00. Комісія платформи: 7% &#8594; 3% (дегресивна). Інструменти співфінансування, краудфандингу та процесингу оплати послуг.</span><span class="en">Unified Program Matrix. Cost to state: $0.00. Platform commission: 7% &#8594; 3% (degressive). Co-financing, crowdfunding and payment processing tools.</span></p>
+        <p class="note"><span class="ua">Джерело: <a href="FEEL_AGAIN_Document_4_Open_Data_v1.html">Doc 4</a> — Канонічний датасет</span><span class="en">Source: <a href="FEEL_AGAIN_Document_4_Open_Data_v1.html">Doc 4</a> — Canonical Dataset</span></p>
+      </div>
+      <div class="bullet-card">
+        <h4><span class="ua">Контекст сектору</span><span class="en">Sector context</span></h4>
+        <p><span class="ua">117,652 сертифікати mhGAP, 700 супервізованих, 42 практикують (6% конверсія). 450+ організацій. $137M фінансових потоків. Розрив лікування: 74%. Втрати ВВП: ~$8B/рік. 89% бюджету МОЗ на ПЗ &#8594; стаціонар; 71% потребують амбулаторно.</span><span class="en">117,652 mhGAP certificates, 700 supervised, 42 practicing (6% conversion). 450+ organizations. $137M financial flows. Treatment gap: 74%. GDP loss: ~$8B/year. 89% state MH budget &#8594; inpatient; 71% need outpatient.</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TECHNOLOGY BRIDGE / STAKEHOLDERS ═══════════ -->
+<div class="section" id="stakeholders">
+  <div class="container">
+    <div class="section-title"><a href="#stakeholders"><span class="ua">Технологічний міст</span><span class="en">Technology Bridge</span></a></div>
+    <div class="section-subtitle"><span class="ua">Ціннісна пропозиція для кожної групи стейкхолдерів</span><span class="en">Value proposition for each stakeholder group</span></div>
+
+    <div class="card-grid-2x2">
+      <div class="stake-card">
+        <h4><span class="ua">Фахівці</span><span class="en">Practitioners</span></h4>
+        <p><span class="ua">Справедлива платня, персональна ефективність та гуманітарне реагування. Навчання та міжнародно визнана сертифікація. Гнучке відшкодування годин, в середньому ~3 год./тиждень протягом року.</span><span class="en">Fair pay, personal effectiveness, and humanitarian response. Training and internationally recognized certification. Flexible hour reimbursement, averaging ~3 hrs/week over the year.</span></p>
+      </div>
+      <div class="stake-card">
+        <h4><span class="ua">Громади та КСВ</span><span class="en">Communities & CSR</span></h4>
+        <p><span class="ua">Участь у гуманітарному реагуванні — активний вплив на Відновлення. Мобілізація ресурсів та публічний контроль їхнього використання. Сталий розвиток та Ментальний Добробут у суспільстві.</span><span class="en">Participation in humanitarian response — active impact on Recovery. Resource mobilization and public oversight of their use. Sustainable development and Mental Wellbeing in society.</span></p>
+      </div>
+      <div class="stake-card">
+        <h4><span class="ua">Гуманітарні Актори</span><span class="en">Humanitarian Actors</span></h4>
+        <p><span class="ua">Де-ризиковане спів-фінансування із зниженням витрат на випадок. Драматичне зниження витрат на адміністрування — автоматизація звітності. Усунення дублювання та неконтрольованих витрат.</span><span class="en">De-risked co-financing with reduced cost per case. Dramatic reduction in admin costs — reporting automation. Elimination of duplication and uncontrolled spending.</span></p>
+      </div>
+      <div class="stake-card">
+        <h4><span class="ua">Бенефіціари</span><span class="en">Beneficiaries</span></h4>
+        <p><span class="ua">Рівність та досяжність у отриманні послуг обраної якості. Цифровий супровід. Ресурсне забезпечення без залежності від місця знаходження.</span><span class="en">Equity and accessibility in receiving services of chosen quality. Digital accompaniment. Resource provision independent of location.</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ LIVE TOOLS ═══════════ -->
+<div class="section" id="live">
+  <div class="container">
+    <div class="section-title"><a href="#live"><span class="ua">Живі інструменти</span><span class="en">Live Tools</span></a></div>
+    <div class="section-subtitle"><span class="ua">Працюючі компоненти платформи</span><span class="en">Operational platform components</span></div>
+    <div class="tool-grid">
+      <a href="https://dashboard-1q7.pages.dev" target="_blank" class="tool-card">
+        <h3><span class="ua">Дашборд відкритих даних</span><span class="en">Open Data Dashboard</span></h3>
+        <p><span class="ua">Верифіковані дані МЗПСП: ISR #6, Gradus, AMP MH, WHO Atlas. Двомовний. Реальний час.</span><span class="en">Verified MHPSS data: ISR #6, Gradus, AMP MH, WHO Atlas. Bilingual. Real-time.</span></p>
+        <span class="status status-live">LIVE</span>
+      </a>
+      <div class="tool-card">
+        <h3><span class="ua">Термінал: Скорінг донорів</span><span class="en">Terminal: Donor Scoring</span></h3>
+        <p><span class="ua">Автоматизовані брифінги для донорів. Матриця вирівнювання. Генерація пропозицій.</span><span class="en">Automated donor briefings. Alignment matrix. Proposal generation.</span></p>
+        <span class="status status-dev">IN DEV</span>
+      </div>
+      <div class="tool-card">
+        <h3><span class="ua">Термінал: Моніторинг</span><span class="en">Terminal: Monitoring</span></h3>
+        <p><span class="ua">Панелі моніторингу проєктів. КПЕ трекінг. Статус залежностей.</span><span class="en">Project monitoring panels. KPI tracking. Dependency status.</span></p>
+        <span class="status status-dev">IN DEV</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DOCUMENTS ═══════════ -->
+<div class="section" id="documents">
+  <div class="container">
+    <div class="section-title"><a href="#documents"><span class="ua">Пакет документів</span><span class="en">Document Package</span></a></div>
+    <div class="section-subtitle"><span class="ua">Повна проєктна документація. Кожен документ двомовний (UA/EN).</span><span class="en">Full programme documentation. Each document is bilingual (UA/EN).</span></div>
+    <div class="doc-grid">
+
+      <div class="doc-card" id="doc1">
+        <div class="doc-num">DOC 1</div>
+        <h3><span class="ua">Аналітичний майстер</span><span class="en">Analytical Master</span></h3>
+        <p><span class="ua">Що таке FEEL Again: архітектура, stepped care, провайдерний конвеєр, фінансова модель, governance, державна інтеграція.</span><span class="en">What FEEL Again is: architecture, stepped care, provider pipeline, financial model, governance, state integration.</span></p>
+        <a href="FEEL_AGAIN_Document_1_Master_v1.html" class="doc-link"><span class="ua">Відкрити &#8594;</span><span class="en">Open &#8594;</span></a>
+        <div class="cross-refs"><span class="ua">Стосується:</span><span class="en">References:</span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_2_Strategic_v1.html">&#8594; Doc 2</a></span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a></span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Technical_Architecture_v1.html">Tech</a></span></div>
+      </div>
+
+      <div class="doc-card" id="doc2">
+        <div class="doc-num">DOC 2</div>
+        <h3><span class="ua">Стратегічна рамка та Теорія змін</span><span class="en">Strategic Framework & Theory of Change</span></h3>
+        <p><span class="ua">Чому: Ідеальний шторм (5 збоїв), ToC, компліментарність з ТИ ЯК?/HEAL/THRIVE, ризики, дорожня карта.</span><span class="en">Why: Perfect Storm (5 failures), ToC, complementarity with related programs, risks, roadmap.</span></p>
+        <a href="FEEL_AGAIN_Document_2_Strategic_v1.html" class="doc-link"><span class="ua">Відкрити &#8594;</span><span class="en">Open &#8594;</span></a>
+        <div class="cross-refs"><span class="ua">Стосується:</span><span class="en">References:</span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_1_Master_v1.html">&#8592; Doc 1</a></span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a></span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_5_Communication_v1.html">Doc 5</a></span></div>
+      </div>
+
+      <div class="doc-card" id="doc3">
+        <div class="doc-num">DOC 3</div>
+        <h3><span class="ua">Операційний портфель</span><span class="en">Operational Portfolio</span></h3>
+        <p><span class="ua">Як: 3 кластери, 12 проєктів, залежності, KPI, бюджет. Кожен проєкт — картка з фазою та deliverables.</span><span class="en">How: 3 clusters, 12 projects, dependencies, KPIs, budget. Each project — card with phase and deliverables.</span></p>
+        <a href="FEEL_AGAIN_Document_3_Operational_v1.html" class="doc-link"><span class="ua">Відкрити &#8594;</span><span class="en">Open &#8594;</span></a>
+        <div class="cross-refs"><span class="ua">Стосується:</span><span class="en">References:</span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_1_Master_v1.html">&#8592; Doc 1</a></span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_2_Strategic_v1.html">Doc 2</a></span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_4_Open_Data_v1.html">Doc 4</a></span></div>
+      </div>
+
+      <div class="doc-card" id="doc4">
+        <div class="doc-num">DOC 4</div>
+        <h3><span class="ua">Канонічний датасет</span><span class="en">Canonical Dataset</span></h3>
+        <p><span class="ua">Єдине джерело правди: всі цифри, джерела, формули. Звідси беруться усі кількісні твердження у всіх документах.</span><span class="en">Single source of truth: all numbers, sources, formulas. Every quantitative claim in every document traces here.</span></p>
+        <a href="FEEL_AGAIN_Document_4_Open_Data_v1.html" class="doc-link"><span class="ua">Відкрити &#8594;</span><span class="en">Open &#8594;</span></a>
+        <div class="cross-refs"><span class="ua">Стосується:</span><span class="en">References:</span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_3_Operational_v1.html">&#8592; Doc 3</a></span> <span class="cross-ref-tag">All docs</span></div>
+      </div>
+
+      <div class="doc-card" id="doc5">
+        <div class="doc-num">DOC 5</div>
+        <h3><span class="ua">Комунікаційна стратегія</span><span class="en">Communication Strategy</span></h3>
+        <p><span class="ua">Що кажемо, кому, як. Мовна дисципліна. Карта аудиторій. Канали. Червоні лінії.</span><span class="en">What we say, to whom, how. Language discipline. Audience map. Channels. Red lines.</span></p>
+        <a href="FEEL_AGAIN_Document_5_Communication_v1.html" class="doc-link"><span class="ua">Відкрити &#8594;</span><span class="en">Open &#8594;</span></a>
+        <div class="cross-refs"><span class="ua">Стосується:</span><span class="en">References:</span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_2_Strategic_v1.html">&#8592; Doc 2</a></span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_1_Master_v1.html">Doc 1</a></span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Technical_Architecture_v1.html">Tech</a></span></div>
+      </div>
+
+      <div class="doc-card" id="tech">
+        <div class="doc-num">TECH</div>
+        <h3><span class="ua">Технічна архітектура</span><span class="en">Technical Architecture</span></h3>
+        <p><span class="ua">Глибока розшифровка: 6-шарова архітектура, шини даних, платежів, ідентифікації. Для розробників і архітекторів.</span><span class="en">Deep dive: 6-layer architecture, data/payment/identity buses. For developers and architects.</span></p>
+        <a href="FEEL_AGAIN_Technical_Architecture_v1.html" class="doc-link"><span class="ua">Відкрити &#8594;</span><span class="en">Open &#8594;</span></a>
+        <div class="cross-refs"><span class="ua">Стосується:</span><span class="en">References:</span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_1_Master_v1.html">&#8592; Doc 1</a></span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a></span> <span class="cross-ref-tag"><a href="FEEL_AGAIN_Document_5_Communication_v1.html">Doc 5</a></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ARCHITECTURE INFOGRAPHIC ═══════════ -->
+<div class="section" id="architecture">
+  <div class="container">
+    <div class="section-title"><a href="#architecture"><span class="ua">Архітектура</span><span class="en">Architecture</span></a></div>
+    <div class="section-subtitle"><span class="ua">6 розривів &#8594; 6 шарів інфраструктури. Детально в <a href="FEEL_AGAIN_Technical_Architecture_v1.html">Технічній архітектурі</a>.</span><span class="en">6 gaps &#8594; 6 infrastructure layers. Full detail in <a href="FEEL_AGAIN_Technical_Architecture_v1.html">Technical Architecture</a>.</span></div>
+
+    <div class="pyramid-wrap">
+      <div class="pyramid-level">
+        <div class="pyramid-label">#1</div>
+        <div class="pyramid-bar pyr-1">
+          <span class="p-title"><span class="ua">Потреба &#8594; Ідентифікація</span><span class="en">Need &#8594; Identification</span></span>
+          <span class="p-desc"><span class="ua">Портал самовизначення</span><span class="en">Self-assessment portal</span></span>
+        </div>
+      </div>
+      <div class="pyramid-level">
+        <div class="pyramid-label">#2</div>
+        <div class="pyramid-bar pyr-2">
+          <span class="p-title"><span class="ua">Навчання &#8594; Рекомендація</span><span class="en">Training &#8594; Recommendation</span></span>
+          <span class="p-desc"><span class="ua">Match на готовність</span><span class="en">Readiness match</span></span>
+        </div>
+      </div>
+      <div class="pyramid-level">
+        <div class="pyramid-label">#3</div>
+        <div class="pyramid-bar pyr-3">
+          <span class="p-title"><span class="ua">Формалізація &#8594; Реєстр</span><span class="en">Formalization &#8594; Registry</span></span>
+          <span class="p-desc"><span class="ua">Цифровий підпис кваліфікацій</span><span class="en">Digital credential signing</span></span>
+        </div>
+      </div>
+      <div class="pyramid-level">
+        <div class="pyramid-label">#4</div>
+        <div class="pyramid-bar pyr-4">
+          <span class="p-title"><span class="ua">Вимірювання &#8594; Верифікація</span><span class="en">Measurement &#8594; Verification</span></span>
+          <span class="p-desc">WHO QoL, PCL-5, CORE-OM</span>
+        </div>
+      </div>
+      <div class="pyramid-level">
+        <div class="pyramid-label">#5</div>
+        <div class="pyramid-bar pyr-5">
+          <span class="p-title"><span class="ua">Платіжна &#8594; Результат</span><span class="en">Payment &#8594; Outcome</span></span>
+          <span class="p-desc">Outcome-based, SDK.finance</span>
+        </div>
+      </div>
+      <div class="pyramid-level">
+        <div class="pyramid-label">#6</div>
+        <div class="pyramid-bar pyr-6">
+          <span class="p-title"><span class="ua">Інтеграція &#8594; Держава</span><span class="en">Integration &#8594; State</span></span>
+          <span class="p-desc">ESOZ+, budget harmonization</span>
+        </div>
+      </div>
+      <div class="pyramid-footer">
+        <span class="ua"><strong>Вимір ВВП:</strong> Кожен шар генерує дані для оцінки впливу на людський капітал (~$8B/рік втрат, OECD). НБУ/НСЗУ індекс ментального добробуту.</span>
+        <span class="en"><strong>GDP dimension:</strong> Each layer generates data for human capital impact assessment (~$8B/year losses, OECD). NBU/NHSU mental wellbeing index.</span>
+      </div>
+    </div>
+
+    <div style="background: rgba(212,160,23,0.06); border: 1px solid rgba(212,160,23,0.15); border-radius: 8px; padding: 20px; margin-top: 8px;">
+      <p style="font-size: 11pt; color: #c8d0dc; line-height: 1.7; margin-bottom: 8px;">
+        <span class="ua"><strong style="color: var(--gold2);">Вплив програми на сталий розвиток:</strong> Застосування FinTech у гуманітарному циклі надає точкову адресацію з перевіркою ідентифікації, контролем ключових ризиків та руху ресурсів від здійснення внеску до звітування про цільове використання. Цифровізація взаємодії встановлює контроль за перебігом подій у наданні послуг за кожним конкретним випадком та навіть сеансом, зі зворотним зв'язком від бенефіціара до донора аж до реінтеграції до мирного життя.</span>
+        <span class="en"><strong style="color: var(--gold2);">Programme impact on sustainable development:</strong> FinTech application in the humanitarian cycle provides targeted addressing with identity verification, key risk control, and resource flow tracking from contribution to targeted use reporting. Digitalization of interactions establishes control over the course of events in service delivery for each specific case and even session, with feedback from beneficiary to donor through to reintegration into peaceful life.</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ZONES OF RESPONSIBILITY ═══════════ -->
+<div class="section" id="expertise">
+  <div class="container">
+    <div class="section-title"><a href="#expertise"><span class="ua">Зони відповідальності</span><span class="en">Responsibility Zones</span></a></div>
+    <div class="section-subtitle"><span class="ua">Кожен відповідає за свій блок. Не потрібно читати все — тільки те, що стосується тебе.</span><span class="en">Everyone owns their block. No need to read everything — just what concerns you.</span></div>
+    <div class="role-grid">
+
+      <div class="role-card">
+        <h3><span class="ua">Платформа та інфраструктура</span><span class="en">Platform & Infrastructure</span></h3>
+        <div class="role-org">Enkidu</div>
+        <div class="role-scope"><span class="ua">Проєкти: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A1</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A2</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A3</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A5</a></span><span class="en">Projects: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A1</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A2</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A3</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A5</a></span></div>
+        <p><span class="ua">Реєстр надавачів, метрування сесій, інтеграція ЕСОЗ, платіжний двигун. Читай: <a href="FEEL_AGAIN_Technical_Architecture_v1.html">Технічну архітектуру</a> + <a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a> Кластер A.</span><span class="en">Provider registry, session metering, ESOZ integration, payment engine. Read: <a href="FEEL_AGAIN_Technical_Architecture_v1.html">Technical Architecture</a> + <a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a> Cluster A.</span></p>
+        <span class="role-budget-line">$265K</span>
+      </div>
+
+      <div class="role-card">
+        <h3><span class="ua">Клієнтські інтерфейси</span><span class="en">Client Interfaces</span></h3>
+        <div class="role-org">Quoroom / HighCastle</div>
+        <div class="role-scope"><span class="ua">Проєкти: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A1</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A2</a></span><span class="en">Projects: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A1</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A2</a></span></div>
+        <p><span class="ua">Пошук надавачів, matching, записи. Читай: <a href="FEEL_AGAIN_Technical_Architecture_v1.html">Технічну архітектуру</a> &sect;3 + <a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a> A1-A2.</span><span class="en">Provider search, matching, booking. Read: <a href="FEEL_AGAIN_Technical_Architecture_v1.html">Technical Architecture</a> &sect;3 + <a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a> A1-A2.</span></p>
+        <span class="role-budget-line">$95K (UI/UX)</span>
+      </div>
+
+      <div class="role-card">
+        <h3><span class="ua">Клінічне навчання</span><span class="en">Clinical Training</span></h3>
+        <div class="role-org">GEHA</div>
+        <div class="role-scope"><span class="ua">Проєкти: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">B3</a> (Train for Care)</span><span class="en">Projects: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">B3</a> (Train for Care)</span></div>
+        <p><span class="ua">EMDR когорти. 99 год./когорту, 20 осіб. &euro;75,605/когорта (&euro;3,780/особу), ROI 2.22x. Читай: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a> B3 + <a href="FEEL_AGAIN_Document_1_Master_v1.html">Doc 1</a> &sect;5.</span><span class="en">EMDR cohorts. 99 hrs/cohort, 20 persons. &euro;75,605/cohort (&euro;3,780/person), ROI 2.22x. Read: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a> B3 + <a href="FEEL_AGAIN_Document_1_Master_v1.html">Doc 1</a> &sect;5.</span></p>
+        <span class="role-budget-line">$180K</span>
+      </div>
+
+      <div class="role-card">
+        <h3><span class="ua">VR-інфраструктура</span><span class="en">VR Infrastructure</span></h3>
+        <div class="role-org">USC ICT</div>
+        <div class="role-scope"><span class="ua">Проєкти: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">B2</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">B3</a> (VR)</span><span class="en">Projects: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">B2</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">B3</a> (VR)</span></div>
+        <p><span class="ua">BRAVEMIND, Meta Quest 3, хаби. Читай: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a> B2-B3 + <a href="FEEL_AGAIN_Technical_Architecture_v1.html">Технічну архітектуру</a> &sect;3.</span><span class="en">BRAVEMIND, Meta Quest 3, hubs. Read: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">Doc 3</a> B2-B3 + <a href="FEEL_AGAIN_Technical_Architecture_v1.html">Technical Architecture</a> &sect;3.</span></p>
+        <span class="role-budget-line">$247K</span>
+      </div>
+
+      <div class="role-card">
+        <h3><span class="ua">Державні відносини</span><span class="en">Government Relations</span></h3>
+        <div class="role-org">GR</div>
+        <div class="role-scope"><span class="ua">Проєкти: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A3</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">C1</a>, НБУ Sandbox</span><span class="en">Projects: <a href="FEEL_AGAIN_Document_3_Operational_v1.html">A3</a>, <a href="FEEL_AGAIN_Document_3_Operational_v1.html">C1</a>, NBU Sandbox</span></div>
+        <p><span class="ua">ЕСОЗ інтеграція, SaaS-закупівля, НБУ Пісочниця. Читай: <a href="FEEL_AGAIN_Document_2_Strategic_v1.html">Doc 2</a> &sect;3, <a href="FEEL_AGAIN_Document_5_Communication_v1.html">Doc 5</a> &sect;3-4, <a href="FEEL_AGAIN_Technical_Architecture_v1.html">Tech</a> &sect;5.</span><span class="en">ESOZ integration, SaaS procurement, NBU Sandbox. Read: <a href="FEEL_AGAIN_Document_2_Strategic_v1.html">Doc 2</a> &sect;3, <a href="FEEL_AGAIN_Document_5_Communication_v1.html">Doc 5</a> &sect;3-4, <a href="FEEL_AGAIN_Technical_Architecture_v1.html">Tech</a> &sect;5.</span></p>
+        <span class="role-budget-line">$230K</span>
+      </div>
+
+      <div class="role-card">
+        <h3><span class="ua">Комунікації</span><span class="en">Communications</span></h3>
+        <div class="role-org">Comm</div>
+        <div class="role-scope"><span class="ua"><a href="FEEL_AGAIN_Document_5_Communication_v1.html">Doc 5</a> (повністю)</span><span class="en"><a href="FEEL_AGAIN_Document_5_Communication_v1.html">Doc 5</a> (full)</span></div>
+        <p><span class="ua">Мовна дисципліна. Читай: <a href="FEEL_AGAIN_Document_5_Communication_v1.html">Doc 5</a> від першої до останньої сторінки. &sect;4 — червоні лінії.</span><span class="en">Language discipline. Read: <a href="FEEL_AGAIN_Document_5_Communication_v1.html">Doc 5</a> cover to cover. &sect;4 — red lines.</span></p>
+        <span class="role-budget-line">$25K</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FEATURES / WHAT'S NEXT ═══════════ -->
+<div class="section" id="features">
+  <div class="container">
+    <div class="section-title"><a href="#features"><span class="ua">Функціональність додатку</span><span class="en">App Features</span></a></div>
+    <div class="section-subtitle"><span class="ua">Поточний та запланований функціонал порталу</span><span class="en">Current and planned portal features</span></div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h4><span class="ua">Бібліотека презентацій та пропозицій</span><span class="en">Presentations & proposals library</span></h4>
+        <span class="status"><span class="ua">ПЛАНУЄТЬСЯ</span><span class="en">PLANNED</span></span>
+      </div>
+      <div class="feature-card">
+        <h4><span class="ua">Архів верифікованих досліджень</span><span class="en">Verified research archive</span></h4>
+        <span class="status"><span class="ua">ПЛАНУЄТЬСЯ</span><span class="en">PLANNED</span></span>
+      </div>
+      <div class="feature-card">
+        <h4><span class="ua">Діаграма Ганта з міжпроєктними залежностями</span><span class="en">Gantt chart with inter-project dependencies</span></h4>
+        <span class="status"><span class="ua">ПЛАНУЄТЬСЯ</span><span class="en">PLANNED</span></span>
+      </div>
+      <div class="feature-card">
+        <h4><span class="ua">Каскадування завдань по відповідальних</span><span class="en">Task cascading by responsible parties</span></h4>
+        <span class="status"><span class="ua">ПЛАНУЄТЬСЯ</span><span class="en">PLANNED</span></span>
+      </div>
+      <div class="feature-card">
+        <h4><span class="ua">Генератор пропозицій для донорів</span><span class="en">Donor proposal generator</span></h4>
+        <span class="status"><span class="ua">ПЛАНУЄТЬСЯ</span><span class="en">PLANNED</span></span>
+      </div>
+      <div class="feature-card">
+        <h4><span class="ua">Інтеграція з терміналами (скорінг, моніторинг)</span><span class="en">Terminal integration (scoring, monitoring)</span></h4>
+        <span class="status"><span class="ua">ПЛАНУЄТЬСЯ</span><span class="en">PLANNED</span></span>
+      </div>
+      <div class="feature-card">
+        <h4><span class="ua">Коментування та перевірка бюджетів (внутрішні сторінки)</span><span class="en">Budget comments & verification (internal pages)</span></h4>
+        <span class="status"><span class="ua">ПЛАНУЄТЬСЯ</span><span class="en">PLANNED</span></span>
+      </div>
+      <div class="feature-card">
+        <h4><span class="ua">Зворотний зв'язок по секціях документів</span><span class="en">Per-section document feedback</span></h4>
+        <span class="status"><span class="ua">ПЛАНУЄТЬСЯ</span><span class="en">PLANNED</span></span>
+      </div>
+    </div>
+
+    <div class="section-feedback">
+      <h4><span class="ua">Яка функціональність для роботи з колегами вам потрібна?</span><span class="en">What collaboration features do you need?</span></h4>
+      <div class="fb-row">
+        <textarea placeholder="UA: Опишіть функціонал, якого вам не вистачає / EN: Describe features you're missing"></textarea>
+        <button onclick="sendFeedback(this, 'FEATURE_REQUEST');">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="footer">
+  <div style="margin-bottom: 12px;">
+    <span class="ua">FEEL Again Programme | Internal Portal v0.3 | Березень 2026 | Координатор: alexezav@gmail.com</span>
+    <span class="en">FEEL Again Programme | Internal Portal v0.3 | March 2026 | Coordinator: alexezav@gmail.com</span>
+  </div>
+  <div>
+    <a href="https://feelagain.me" target="_blank">feelagain.me</a> | <a href="https://dashboard-1q7.pages.dev" target="_blank"><span class="ua">дашборд</span><span class="en">dashboard</span></a>
+  </div>
+</div>
+
+<script>
+function toggleNav() {
+  document.getElementById('navSidebar').classList.toggle('open');
+}
+
+document.querySelectorAll('#navSidebar a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navSidebar').classList.remove('open');
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const href = this.getAttribute('href');
+    if (href !== '#') {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+function sendFeedback(button, sectionName) {
+  const textarea = button.parentElement.querySelector('textarea');
+  const message = textarea.value.trim();
+  if (!message) {
+    alert('UA: Напишіть коментар / EN: Write a comment first.');
+    return;
+  }
+  const subject = encodeURIComponent('[FEEL Again Portal] ' + sectionName);
+  const body = encodeURIComponent('Section: ' + sectionName + '\n---\n\n' + message + '\n\n---\nSent from FEEL Again Internal Portal v0.3');
+  window.location.href = 'mailto:alexezav@gmail.com?subject=' + subject + '&body=' + body;
+}
+</script>
+
+</body>
+</html>

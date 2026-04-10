@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аналітична записка v3 | FEEL Again × НБУ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1628;
+  --dark:#131d2e;
+  --panel:#1a2636;
+  --steel:#2d3a4a;
+  --gold:#c8a45c;
+  --gold-light:#e8d5a0;
+  --gold-dim:rgba(200,164,92,0.07);
+  --gold-border:rgba(200,164,92,0.18);
+  --text:#cdd3de;
+  --text-sec:#7e8a9e;
+  --white:#eef0f4;
+  --green:#3fbf7f;
+  --green-dim:rgba(63,191,127,0.10);
+  --red:#e05545;
+  --red-dim:rgba(224,85,69,0.10);
+  --teal:#2ec4b6;
+  --teal-dim:rgba(46,196,182,0.10);
+  --teal-border:rgba(46,196,182,0.35);
+}
+
+/* ─── PRINT ─── */
+@media print{
+  :root{
+    --navy:#fff;--dark:#fff;--panel:#f8f8f8;--steel:#ddd;
+    --gold:#8b6914;--gold-light:#5a4510;--gold-dim:#faf6ed;--gold-border:#d4c089;
+    --text:#1a1a1a;--text-sec:#555;--white:#000;
+    --green:#2a7a50;--green-dim:#eaf5f0;
+    --red:#b5331f;--red-dim:#fbeae8;
+    --teal:#1a8a7e;--teal-dim:#e8f7f5;--teal-border:#1a8a7e;
+  }
+  body{background:#fff}
+  .page{box-shadow:none;border:none;margin:0;max-width:100%}
+  .header-bar{background:#f5f0e6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .conf-strip{background:#f0f0f0!important;color:#666!important}
+  .section{page-break-inside:avoid}
+  .page-break-before{page-break-before:always}
+  .flow-visual{page-break-inside:avoid}
+}
+
+body{
+  background:var(--navy);
+  color:var(--text);
+  font-family:'DM Sans',system-ui,sans-serif;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+  font-size:14px;
+}
+
+.page{
+  max-width:820px;
+  margin:0 auto;
+  background:var(--dark);
+  min-height:100vh;
+}
+
+/* ─── HEADER ─── */
+.conf-strip{
+  background:var(--steel);
+  padding:6px 40px;
+  font-size:9.5px;
+  font-weight:600;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--text-sec);
+  display:flex;
+  justify-content:space-between;
+}
+.header-bar{
+  background:linear-gradient(160deg, #1a2a40 0%, #0d1824 100%);
+  padding:36px 40px 32px;
+  border-bottom:2px solid var(--gold);
+}
+.org-line{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.org-badge{
+  background:var(--gold);color:var(--navy);
+  padding:3px 10px;font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+}
+.org-name{font-size:11px;font-weight:400;color:var(--gold-light);letter-spacing:0.3px}
+.header-bar h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:27px;font-weight:700;color:var(--white);line-height:1.22;margin-bottom:6px;
+}
+.subtitle{font-size:13.5px;color:var(--text-sec);font-weight:400}
+.meta-row{
+  display:flex;gap:28px;margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(200,164,92,0.12);
+}
+.meta-item{font-size:10.5px;color:var(--text-sec)}
+.meta-item strong{color:var(--gold-light);font-weight:600}
+
+/* ─── CONTENT ─── */
+.content{padding:0 40px 40px}
+
+.section{margin-bottom:0;padding-top:32px;padding-bottom:8px}
+.section-label{
+  font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:10px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--gold-border)}
+
+h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;font-weight:600;color:var(--white);margin-bottom:14px;line-height:1.28;
+}
+h3{font-size:14px;font-weight:600;color:var(--gold-light);margin-bottom:8px;margin-top:20px}
+p{margin-bottom:12px;line-height:1.72}
+p.lead{font-size:14.5px;color:var(--white);line-height:1.72}
+
+.src{font-size:9.5px;color:var(--text-sec);font-style:italic}
+
+/* ─── EXECUTIVE SUMMARY ─── */
+.exec-summary{
+  background:linear-gradient(135deg, var(--gold-dim) 0%, transparent 100%);
+  border-left:3px solid var(--gold);
+  padding:24px 28px;
+  margin:24px 0 8px;
+}
+.exec-summary p{color:var(--white);font-size:13.5px;margin-bottom:10px;line-height:1.75}
+.exec-summary p:last-child{margin-bottom:0}
+.exec-summary strong{color:var(--gold-light)}
+
+/* ─── COST OF INACTION ─── */
+.cost-inaction{
+  background:var(--red-dim);
+  border:1px solid rgba(224,85,69,0.25);
+  padding:22px 26px;
+  margin:20px 0;
+  position:relative;
+}
+.cost-inaction::before{
+  content:'COST OF INACTION';
+  position:absolute;top:-10px;left:20px;
+  background:var(--red);color:#fff;
+  font-size:8.5px;font-weight:700;letter-spacing:1.5px;padding:2px 10px;
+}
+.cost-inaction p{color:var(--white);font-size:13px;margin-bottom:8px}
+.cost-inaction p:last-child{margin-bottom:0}
+
+/* ─── BIG NUMBERS ─── */
+.big-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.big-num-item{text-align:center;padding:18px 10px}
+.big-number{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;color:var(--gold);line-height:1}
+.big-num-unit{font-size:11px;color:var(--text-sec);font-weight:500;margin-top:2px}
+.big-num-label{font-size:10px;color:var(--text-sec);margin-top:6px;line-height:1.35}
+
+/* ─── METRICS ─── */
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.metric-card{
+  background:var(--panel);border:1px solid var(--steel);
+  padding:18px 14px;text-align:center;
+}
+.metric-card .number{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:3px}
+.metric-card .unit{font-size:10px;color:var(--text-sec);font-weight:500}
+.metric-card .label{font-size:9.5px;color:var(--text-sec);margin-top:6px;line-height:1.35}
+.tag-v{display:inline-block;font-size:8px;font-weight:700;letter-spacing:0.5px;padding:2px 6px;background:var(--green-dim);color:var(--green);text-transform:uppercase;margin-top:6px}
+.tag-e{display:inline-block;font-size:8px;font-weight:700;letter-spacing:0.5px;padding:2px 6px;background:var(--teal-dim);color:var(--teal);text-transform:uppercase;margin-top:6px}
+
+/* ─── FLOW DIAGRAM — HERO ─── */
+.flow-visual{
+  background:var(--panel);
+  border:1px solid var(--gold-border);
+  padding:32px 24px 28px;
+  margin:24px 0;
+  position:relative;
+}
+.flow-visual::before{
+  content:'PAYMENT FLOW';
+  position:absolute;top:-10px;left:20px;
+  background:var(--gold);color:var(--navy);
+  font-size:8.5px;font-weight:700;letter-spacing:1.5px;padding:2px 10px;
+}
+.flow-steps{
+  display:grid;
+  grid-template-columns:1fr auto 1fr auto 1fr;
+  gap:0;
+  align-items:stretch;
+  margin-bottom:20px;
+}
+.flow-step{
+  background:var(--dark);
+  border:1px solid var(--steel);
+  padding:20px 16px;
+  text-align:center;
+  display:flex;flex-direction:column;
+  transition:border-color 0.2s;
+}
+.flow-step:hover{border-color:var(--gold)}
+.step-icon{font-size:28px;margin-bottom:8px}
+.step-num{font-size:8px;font-weight:700;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.step-title{font-size:14px;font-weight:600;color:var(--white);margin-bottom:6px}
+.step-desc{font-size:11px;color:var(--text-sec);line-height:1.5;flex:1}
+.flow-arrow{
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;color:var(--gold);padding:0 6px;
+  font-weight:300;
+}
+.flow-benefits{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  padding-top:16px;
+  border-top:1px dashed var(--gold-border);
+}
+.flow-benefit{
+  text-align:center;
+  font-size:10px;color:var(--text-sec);
+  line-height:1.4;
+}
+.flow-benefit strong{color:var(--gold-light);display:block;font-size:11px;margin-bottom:2px}
+
+/* ─── HIGHLIGHT ─── */
+.highlight-box{
+  background:var(--gold-dim);border:1px solid var(--gold-border);
+  padding:20px 24px;margin:20px 0;
+}
+.highlight-box p{color:var(--white);font-size:13px}
+
+/* ─── SCORING ─── */
+.scoring-box{
+  background:var(--green-dim);border:1px solid rgba(63,191,127,0.2);
+  padding:24px;margin:20px 0;position:relative;
+}
+.scoring-box::before{
+  content:'МЕХАНІЗМ';position:absolute;top:-10px;left:20px;
+  background:var(--green);color:#fff;
+  font-size:8.5px;font-weight:700;letter-spacing:1.5px;padding:2px 10px;
+}
+.scoring-box h3{color:var(--green);margin-top:4px;font-size:14px}
+.scoring-box p{color:var(--white);font-size:13px}
+
+/* ─── DATA TABLE ─── */
+.data-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:12.5px}
+.data-table th{background:var(--panel);color:var(--gold-light);font-weight:600;font-size:9.5px;letter-spacing:0.5px;text-transform:uppercase;padding:10px 12px;text-align:left;border-bottom:2px solid var(--gold-border)}
+.data-table td{padding:10px 12px;border-bottom:1px solid rgba(45,58,74,0.5);color:var(--text)}
+.data-table tr:last-child td{border-bottom:none}
+.data-table .num{font-weight:600;color:var(--white);text-align:right}
+
+/* ─── TWO COL ─── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.col-card{background:var(--panel);border:1px solid var(--steel);padding:18px}
+.col-card .card-title{font-size:12px;font-weight:600;color:var(--gold-light);margin-bottom:10px}
+.col-card p{font-size:12px;margin-bottom:7px}
+
+/* ─── BANK VALUE — BIG ─── */
+.bank-value-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0;
+}
+.bank-val{
+  background:var(--panel);border:1px solid var(--steel);
+  padding:20px 16px;text-align:center;
+}
+.bank-val .bv-num{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:4px}
+.bank-val .bv-label{font-size:10px;color:var(--text-sec);line-height:1.35}
+
+/* ─── ASK BOX — TEAL ACCENT ─── */
+.ask-box{
+  background:var(--teal-dim);
+  border:2px solid var(--teal-border);
+  padding:28px;margin:24px 0;
+}
+.ask-box h3{color:var(--teal);margin-top:0;font-size:15px;font-weight:700}
+.ask-box p{color:var(--white);font-size:13.5px}
+
+/* ─── FOOTER ─── */
+.footer{
+  background:var(--navy);padding:20px 40px;
+  border-top:1px solid var(--steel);
+  font-size:10px;color:var(--text-sec);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.footer a{color:var(--gold);text-decoration:none}
+
+.page-break{border:none;border-top:1px solid var(--steel);margin:0}
+
+/* ─── RESPONSIVE 480px ─── */
+@media(max-width:600px){
+  .content{padding:0 20px 28px}
+  .conf-strip,.header-bar,.footer{padding-left:20px;padding-right:20px}
+  .header-bar h1{font-size:22px}
+  .meta-row{flex-direction:column;gap:6px}
+  .big-numbers,.metrics-row,.bank-value-grid{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .flow-steps{grid-template-columns:1fr;gap:0}
+  .flow-arrow{transform:rotate(90deg);padding:8px 0}
+  .flow-benefits{grid-template-columns:1fr}
+  .data-table{font-size:11px}
+  .data-table th,.data-table td{padding:8px 6px}
+  .exec-summary,.cost-inaction,.scoring-box,.ask-box,.highlight-box,.flow-visual{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- ═══ CONFIDENTIAL ═══ -->
+<div class="conf-strip">
+  <span>Стратегічна записка · для службового використання</span>
+  <span>Березень 2026</span>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<div class="header-bar">
+  <div class="org-line">
+    <span class="org-badge">FEEL Again</span>
+    <span class="org-name">Програма реструктуризації сектору MHPSS · НГО «Фундація «Відкрите суспільство»</span>
+  </div>
+  <h1>Реструктуризація сектору ментального здоров'я:<br>інфраструктура для банківської системи</h1>
+  <div class="subtitle">Аналітична записка до стратегічного брифінгу з Департаментом стратегії та розвитку</div>
+  <div class="meta-row">
+    <div class="meta-item"><strong>Підготовлено для:</strong> Ігор Лужанський, Департамент стратегії та розвитку НБУ</div>
+    <div class="meta-item"><strong>Дата:</strong> Березень 2026</div>
+    <div class="meta-item"><strong>Версія:</strong> 3.0</div>
+  </div>
+</div>
+
+<!-- ═══ CONTENT ═══ -->
+<div class="content">
+
+<!-- ═══ EXECUTIVE SUMMARY ═══ -->
+<div class="section">
+  <div class="section-label">Executive Summary</div>
+
+  <div class="exec-summary">
+    <p><strong>9.6 мільйонів</strong> українців потребують підтримки ментального здоров'я. Десятки тисяч фахівців вже працюють — але в тіні, без рахунків, без даних, без контролю якості. <strong>$417M</strong> гуманітарних ресурсів щороку — але фрагментовано, без спільної одиниці виміру. Між попитом, фахівцями та ресурсами — відсутня інфраструктура з'єднання.</p>
+    <p>FEEL Again — це <strong>фінансові рейки</strong>, які з'єднують ці три розірвані ланки: направляють ресурси напряму до фахівця, контролюють дотримання клінічних протоколів, і повертають донору верифікований результат. Не нова програма допомоги — інфраструктура, по якій існуюча допомога нарешті дістається до отримувача.</p>
+    <p><strong>Пропозиція:</strong> спільне дослідження впливу MH на ВВП. НБУ = data custodian. Науковий партнер — КНУ Шевченко. Вартість для НБУ: час спеціалістів. Горизонт: 3–4 місяці до першого звіту.</p>
+  </div>
+
+  <div class="cost-inaction">
+    <p><strong style="color:var(--red)">€48–64M</strong> транзакцій на рік, які зараз повністю поза банківською системою. Цей потік піде через банк-першопрохідця.</p>
+    <p><strong style="color:var(--red)">€250M</strong> гарантій ЄБРР Veterans Reintegration — скорингова перевага для того, хто першим інтегрує MHPSS-інфраструктуру серед 38 підписантів Хартії.</p>
+    <p>Кожен місяць без інфраструктури — це місяць, який виграє конкурент.</p>
+  </div>
+</div>
+
+<hr class="page-break">
+
+<!-- ═══ I. ЛЮДИ ═══ -->
+<div class="section page-break-before">
+  <div class="section-label">Розділ I · Люди</div>
+  <h2>Стадо газелей: сектор зайнятості, якого ще немає на карті</h2>
+
+  <div class="big-numbers">
+    <div class="big-num-item">
+      <div class="big-number">9.6M</div>
+      <div class="big-num-unit">осіб</div>
+      <div class="big-num-label">під ризиком ментальних розладів</div>
+    </div>
+    <div class="big-num-item">
+      <div class="big-number">3.9M</div>
+      <div class="big-num-unit">осіб</div>
+      <div class="big-num-label">потребують клінічних інтервенцій</div>
+    </div>
+    <div class="big-num-item">
+      <div class="big-number">74%</div>
+      <div class="big-num-unit">ВПО</div>
+      <div class="big-num-label">не отримують жодної допомоги</div>
+    </div>
+  </div>
+  <p class="src">WHO 2025 Emergency Appeal; Lancet 2023; WHO SIMH 2024 — верифіковано</p>
+
+  <p class="lead">Україна стоїть перед формуванням цілого нового сектору зайнятості. Не абстрактного — а конкретних тисяч ФОП-підприємців, кожен з яких є мікробізнесом з клієнтською базою, виручкою, податковим потенціалом. Це стадо «газелей», яке вже біжить — але в тіні.</p>
+
+  <p>Ситуація з трьома секторами надавачів, які програма об'єднує:</p>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="card-title">Три пули фахівців</div>
+      <p><strong style="color:var(--white)">Тіньовий сектор</strong> — вже практикують, мають клієнтів, працюють на особисті картки. Їм потрібен не тренінг, а міст до легалізації.</p>
+      <p><strong style="color:var(--white)">Гуманітарний сектор</strong> — підготовлені за кошти USAID/UNICEF/WHO, але донори йдуть. Перехопити їх у приватну практику = порятунок інвестицій донорів.</p>
+      <p><strong style="color:var(--white)">Психіатрія</strong> — реформа диспансерів, перехід від стаціонару до community care. 89% бюджету на стіни, 71% пацієнтів потребують амбулаторної.</p>
+    </div>
+    <div class="col-card">
+      <div class="card-title">Бар'єри входу</div>
+      <p><strong style="color:var(--red)">Стигма 2.0:</strong> «мої проблеми не важливі перед війною» — модифікована стигма, яка блокує 70% потенційних бенефіціарів.</p>
+      <p><strong style="color:var(--red)">«Психолог — дорого»:</strong> при тому що 40–50% практикуючих надають послуги безоплатно як волонтери. Замкнене коло без інфраструктури.</p>
+      <p><strong style="color:var(--red)">Відсутність формалізації:</strong> приватна практика не існує в статистиці. Але відсутність у статистиці не дозволяє зробити вигляд, що її насправді немає.</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <p><strong>Математичний доказ:</strong> 1 терапевт × 25 пацієнтів/тиждень × 4,000 фахівців = 100,000 на рік = <strong>1% від потреби</strong> в 3.9M. Тренінги масштабуються легко, ефективність — ні. 117,652 mhGAP-сертифікати видано. 42 документовано практикуючих. Розрив між навчанням і практикою — це не кадрова проблема. Це інфраструктурна.</p>
+  </div>
+
+</div>
+
+<hr class="page-break">
+
+<!-- ═══ II. ЗОБОВ'ЯЗАННЯ ═══ -->
+<div class="section page-break-before">
+  <div class="section-label">Розділ II · Інституції</div>
+  <h2>Зобов'язання прийняті, інфраструктура відсутня</h2>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="card-title">Хартія фінансової інклюзії ветеранів</div>
+      <p>Квітень 2024, НБУ × ЄБРР</p>
+      <p><strong style="color:var(--white)">38 банків</strong> (станом на 05.2025)</p>
+      <p>Guidance Note (Korn Ferry, 02.2025): trigger-free середовища, mental health support, veteran affairs officer</p>
+      <p>Скорингова модель veteran-friendly банків</p>
+      <p>Дедлайни: фіз. доступність — 08.2025; дистанц. — 05.2026</p>
+      <p class="src">bank.gov.ua, EBRD.com</p>
+    </div>
+    <div class="col-card">
+      <div class="card-title">Хартія стійкості людського капіталу (HCR)</div>
+      <p>Липень 2025, URC2025, Рим</p>
+      <p>Мінекономіки + НБУ + Мінветеранів</p>
+      <p><strong style="color:var(--white)">Метінвест, PrivatBank, DTEK, Нафтогаз</strong></p>
+      <p>100+ компаній готові приєднатися</p>
+      <p>9 принципів: ветерани, ВПО, інклюзивність, партнерство</p>
+      <p class="src">bank.gov.ua, ukrinform.net</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <p>Фінансовий сектор: <strong>200,000+ працівників</strong>, <strong>30 млн клієнтів</strong>. Понад <strong>1 млн</strong> мають статус ветерана. Очікувана кількість — <strong>4–5 млн</strong>. Зобов'язання прийняті на всіх рівнях. Чого немає — інфраструктури для конвертації зобов'язань у вимірювані результати. FEEL Again — ця інфраструктура.</p>
+  </div>
+
+</div>
+
+<hr class="page-break">
+
+<!-- ═══ III. РЕСУРСИ ═══ -->
+<div class="section page-break-before">
+  <div class="section-label">Розділ III · Ресурси</div>
+  <h2>Три потоки — один канал: change management для сектору</h2>
+
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="number">~$417M</div>
+      <div class="unit">на рік</div>
+      <div class="label">всі джерела MHPSS-фінансування</div>
+      <span class="tag-v">верифіковано</span>
+    </div>
+    <div class="metric-card">
+      <div class="number">€48–64M</div>
+      <div class="unit">SAM</div>
+      <div class="label">реалістичний обсяг через банківську систему</div>
+      <span class="tag-e">консервативно</span>
+    </div>
+    <div class="metric-card">
+      <div class="number">$0.00</div>
+      <div class="unit">COST TO STATE</div>
+      <div class="label">вартість інфраструктури для бюджету</div>
+      <span class="tag-v">факт</span>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <tr>
+      <th>Потік ресурсів</th>
+      <th>Джерело</th>
+      <th>Механізм</th>
+      <th style="text-align:right">€/рік</th>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--white)">Інституційний</strong></td>
+      <td>ЄБРР, Світовий банк, ЄС, Health Cluster</td>
+      <td>Гранти, гарантії, co-financing</td>
+      <td class="num">~$267M</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--white)">Корпоративний</strong></td>
+      <td>100+ підписантів HCR Charter</td>
+      <td>CSR, EAP, well-being фонди</td>
+      <td class="num">зростає</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--white)">Громадський</strong></td>
+      <td>P2P фандрейзинг, діаспора</td>
+      <td>Через банківські канали</td>
+      <td class="num">валідуючий</td>
+    </tr>
+  </table>
+
+  <p>Blended finance: поява одного типу ресурсів знижує ризики для появи іншого. Для банківської системи всі три потоки — дешеві або безкоштовні пасиви. Єдина платформа маршрутизації для всіх потоків — те, чого зараз не існує. Правова база для blended finance в Україні працює через Ukraine Investment Framework (€5.7 млрд гарантій + гранти) та Бюджетний кодекс (ст. 44). Ніхто ще не робив це в MHPSS-секторі.</p>
+
+  <div class="scoring-box">
+    <h3>Скорингова модель: від Guidance Note до MHPSS-compliance</h3>
+    <p>Guidance Note вже включає скоринг veteran-friendly банків. FEEL Again пропонує розширити його на MHPSS-compliance: банк підключається до платформи верифікації → автоматично отримує дані для звітності → кращий скоринг у ЄБРР. Серед 38 підписантів Хартії — хто перший, той лідер. €250M гарантій Veterans Reintegration windows.</p>
+  </div>
+
+</div>
+
+<hr class="page-break">
+
+<!-- ═══ IV. РЕЙКИ — FLOW AS HERO ═══ -->
+<div class="section page-break-before">
+  <div class="section-label">Розділ IV · Інфраструктура</div>
+  <h2>Фінансові рейки: як це працює через банківську систему</h2>
+
+  <p class="lead">FEEL Again — не постачальник послуг і не конкурент. Це Visa/Mastercard для MHPSS: інфраструктура між джерелом ресурсів та надавачем послуг. Кожна сесія = транзакція = дані = контроль якості.</p>
+
+  <div class="flow-visual">
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-icon">🏦</div>
+        <div class="step-num">Крок 1</div>
+        <div class="step-title">Escrow-рахунок</div>
+        <div class="step-desc">Донор / корпорація / громадянин → кошти на escrow під smart contract. Банк-підписант Хартії — утримувач.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">⚙️</div>
+        <div class="step-num">Крок 2</div>
+        <div class="step-title">Верифікація</div>
+        <div class="step-desc">Blockchain-реєстр: послуга надана, бенефіціар підтвердив, протокол mhGAP дотримано. Нотаріальний журнал, не криптовалюта.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">💳</div>
+        <div class="step-num">Крок 3</div>
+        <div class="step-title">Фіатний платіж</div>
+        <div class="step-desc">Вивільнення з escrow на картковий рахунок фахівця-ФОП у тому ж банку. Гроші в гривні.</div>
+      </div>
+    </div>
+    <div class="flow-benefits">
+      <div class="flow-benefit">
+        <strong>Для банку</strong>
+        Новий клієнт-ФОП з регулярним потоком мікротранзакцій
+      </div>
+      <div class="flow-benefit">
+        <strong>Для держави</strong>
+        Формалізація тіньового сектору, податкові надходження, дані для МОЗ
+      </div>
+      <div class="flow-benefit">
+        <strong>Для донора</strong>
+        Верифікований outcome. Зворотній зв'язок від бенефіціара. 7→3% fee замість 30%+ overhead
+      </div>
+    </div>
+  </div>
+
+  <p>Транзакційна fee: 7% → 3% дегресивна зі зростанням обсягу. Міжнародний прецедент: 276 проєктів Social Impact Bonds у 37 країнах, $745M залученого капіталу. ЄБРР вже працює з results-based моделями (outcomes-based з Freshfields). Blockchain-верифікація outcomes — ідеальний тригер для pay-for-outcomes виплат.</p>
+
+</div>
+
+<hr class="page-break">
+
+<!-- ═══ V. VALUE FOR BANK — PROMINENT ═══ -->
+<div class="section page-break-before">
+  <div class="section-label">Розділ V · Банківська цінність</div>
+  <h2>Що конкретно отримує банк</h2>
+
+  <div class="bank-value-grid">
+    <div class="bank-val">
+      <div class="bv-num">10,000+</div>
+      <div class="bv-label">нових клієнтів-ФОП<br>(психологи, терапевти)</div>
+    </div>
+    <div class="bank-val">
+      <div class="bv-num">€48–64M</div>
+      <div class="bv-label">транзакцій на рік<br>через банківську систему</div>
+    </div>
+    <div class="bank-val">
+      <div class="bv-num">€250M</div>
+      <div class="bv-label">гарантій ЄБРР<br>Veterans Reintegration</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="card-title">Операційна цінність</div>
+      <p><strong style="color:var(--white)">Compliance:</strong> ready-made виконання зобов'язань Хартії з KPI для ЄБРР</p>
+      <p><strong style="color:var(--white)">Нові клієнти:</strong> тисячі ФОП-підприємців + бенефіціари як роздрібна база</p>
+      <p><strong style="color:var(--white)">Дешеві пасиви:</strong> донорські та корпоративні потоки (cost of funds ≈ 0%)</p>
+      <p><strong style="color:var(--white)">Мікротранзакції:</strong> кожна сесія = операція = комісійний дохід</p>
+      <p><strong style="color:var(--white)">Формалізація:</strong> тіньовий ринок → банківські рахунки → податки</p>
+    </div>
+    <div class="col-card">
+      <div class="card-title">Стратегічна перевага</div>
+      <p><strong style="color:var(--white)">ЄБРР:</strong> пряма лінія через Veterans Reintegration windows</p>
+      <p><strong style="color:var(--white)">Конкуренція:</strong> хто перший серед 38 банків — той лідер</p>
+      <p><strong style="color:var(--white)">Мережа:</strong> відділення банків як trigger-free простір (з Guidance Note)</p>
+      <p><strong style="color:var(--white)">ESG:</strong> impact reporting для міжнародних партнерів</p>
+      <p><strong style="color:var(--white)">Продукт:</strong> Mental Health Economic Index — SaaS для масштабування</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <p><strong>Регіональне покриття без капітальних інвестицій.</strong> 38 банків мають тисячі відділень до рівня райцентрів. Частина надає простір для прийому — це миттєва національна мережа. 200,000 працівників фінсектору — перша когорта клієнтів. Банк із психологом у кожному відділенні виграє не лише скоринг — він виграє ринок.</p>
+  </div>
+
+</div>
+
+<hr class="page-break">
+
+<!-- ═══ VI. INDEX ═══ -->
+<div class="section page-break-before">
+  <div class="section-label">Розділ VI · Дані</div>
+  <h2>Mental Health Economic Index: НБУ як data custodian</h2>
+
+  <p class="lead">OECD оцінює вплив ментального здоров'я на ВВП у 4% ($10–28B для України). Жодна країна не має інструменту, який вимірює цей вплив через реальні фінансові потоки. НБУ — природний хранитель цих даних: всі транзакції проходять через банківську систему.</p>
+
+  <table class="data-table">
+    <tr><th>Компонент індексу</th><th>Джерело даних</th><th>Що вимірює</th></tr>
+    <tr><td><strong style="color:var(--white)">Обсяг ресурсів</strong></td><td>Транзакції через банки</td><td>Реальні потоки MHPSS</td></tr>
+    <tr><td><strong style="color:var(--white)">Формалізація</strong></td><td>Реєстрація ФОП-фахівців</td><td>Перехід з тіні</td></tr>
+    <tr><td><strong style="color:var(--white)">Покриття</strong></td><td>Географія транзакцій</td><td>Доступність по регіонах</td></tr>
+    <tr><td><strong style="color:var(--white)">Ефективність</strong></td><td>Outcomes (завершеність)</td><td>ROI кожної гривні</td></tr>
+    <tr><td><strong style="color:var(--white)">ВВП-зв'язок</strong></td><td>Зайнятість, продуктивність</td><td>Економічний ефект MH</td></tr>
+  </table>
+
+  <div class="highlight-box">
+    <p><strong>Міжнародний продукт.</strong> Індекс, відпрацьований в Україні, стає SaaS-продуктом для інших країн. Світовий банк та ЄБРР отримують інструмент, якого не мають. Для НБУ — інтелектуальний актив і важіль у діалозі з МФІ. Донори купують транзакції, не прогнози. Держава купує сервіс, не сервери.</p>
+  </div>
+
+</div>
+
+<hr class="page-break">
+
+<!-- ═══ VII. КОНСОРЦІУМ ═══ -->
+<div class="section page-break-before">
+  <div class="section-label">Розділ VII · Хто за цим стоїть</div>
+  <h2>Консорціум: $5M вже інвестовано</h2>
+
+  <table class="data-table">
+    <tr><th>Стек</th><th>Партнер</th><th>Функція</th></tr>
+    <tr><td><strong style="color:var(--white)">Координація</strong></td><td>ГО «ФВС» (з 2001)</td><td>Стратегічна координація, стандарти, адміністрування</td></tr>
+    <tr><td><strong style="color:var(--white)">Клініка</strong></td><td>GEHA Clalit (Israel) + USC ICT (USA)</td><td>Клінічна експертиза, VR/Bravemind, супервізія</td></tr>
+    <tr><td><strong style="color:var(--white)">Фінтех</strong></td><td>HighCastle (Quoroom) + Enkidu P2P</td><td>DLT верифікація (UK), P2P co-financing (CH)</td></tr>
+    <tr><td><strong style="color:var(--white)">Наука</strong></td><td>КНУ Шевченко + Oxford/Groningen</td><td>Centre of Excellence, GDP impact, R&D</td></tr>
+  </table>
+
+  <p><strong style="color:var(--gold-light)">$5M вже інвестовано консорціумом</strong> — це не запит на фінансування. Запуск пілоту: $100K / 2 місяці. Повний сервіс: ~$3M. Програма створена як відповідь на гуманітарний виклик, тестується в умовах війни, буде працювати будь-де.</p>
+
+</div>
+
+<hr class="page-break">
+
+<!-- ═══ ASK ═══ -->
+<div class="section page-break-before">
+  <div class="section-label">Пропозиція</div>
+  <h2>Конкретний крок: спільне дослідження GDP Impact</h2>
+
+  <div class="ask-box">
+    <h3>Запит</h3>
+    <p>Спільне дослідження впливу ментального здоров'я на ВВП через призму фінансових потоків банківського сектору. Розробка методології Mental Health Economic Index (MHEI). НБУ = data custodian. Науковий партнер — Центр мережевої експертизи КНУ ім. Шевченка.</p>
+  </div>
+
+  <h3>Чому саме дослідження</h3>
+  <p>Найменш зобов'язуючий формат першого кроку. Не потребує регуляторних змін, не створює фінансових зобов'язань, але формує інтелектуальну базу для всіх подальших рішень. Конкретний продукт, який можна показати керівництву. В рамках дослідження можна каталогізувати існуючі CSR-ініціативи 38 банків у MHPSS та оцінити їх ефективність — це дасть повну карту сектору вперше.</p>
+
+  <h3>Формат</h3>
+  <p>Дослідницька група: Департамент стратегії та розвитку НБУ + FEEL Again (координація, MHPSS-дані) + КНУ Шевченко (методологія, публікація). Горизонт: 3–4 місяці до першого звіту. Вартість для НБУ: час спеціалістів, без фінансових витрат.</p>
+
+  <h3>Можливий наступний крок</h3>
+  <p>Пілот з одним банком-підписантом Хартії. Включення MHPSS-compliance в рекомендації Guidance Note. Розмова з ЄБРР про розширення ветеранських вікон на mental health infrastructure.</p>
+
+</div>
+
+<!-- ═══ LINKS ═══ -->
+<div class="section">
+  <div class="section-label">Ресурси</div>
+  <table class="data-table">
+    <tr>
+      <td><strong style="color:var(--white)">Сайт програми</strong></td>
+      <td><a href="https://feelagain.me" style="color:var(--gold)">feelagain.me</a></td>
+      <td>Стратегічний брифінг EN/UA</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--white)">Дашборд MHPSS-даних</strong></td>
+      <td><a href="https://dashboard.feelagain.me" style="color:var(--gold)">dashboard.feelagain.me</a></td>
+      <td>Повна доказова база, canonical dataset</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div class="section">
+  <div class="section-label">Контакт</div>
+  <table class="data-table">
+    <tr>
+      <td><strong style="color:var(--white)">Олексій Зволинський</strong><br>Chief of Party, FEEL Again Program</td>
+      <td>alex.zvolinskiy@feelagain.me<br>+380 50 310 8066</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--white)">Ольга Кальга</strong><br>Head of Strategic Partnerships</td>
+      <td>partnership@feelagain.me<br>+380 73 853 9943</td>
+    </tr>
+  </table>
+</div>
+
+</div><!-- /content -->
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer">
+  <span>FEEL Again · НГО «Фундація «Відкрите суспільство» · з 2001 року</span>
+  <span><a href="https://feelagain.me">feelagain.me</a> · <a href="https://dashboard.feelagain.me">dashboard</a></span>
+</div>
+
+</div><!-- /page -->
+
+</body>
+</html>
