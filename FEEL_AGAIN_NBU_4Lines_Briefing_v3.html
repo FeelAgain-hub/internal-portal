@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEEL Again × НБУ — Чотири лінії комунікації v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1628;--dark:#131d2e;--panel:#1a2636;--steel:#2d3a4a;
+  --gold:#c8a45c;--gold-light:#e8d5a0;--gold-dim:rgba(200,164,92,0.07);--gold-border:rgba(200,164,92,0.18);
+  --text:#cdd3de;--text-sec:#7e8a9e;--white:#eef0f4;
+  --green:#3fbf7f;--green-dim:rgba(63,191,127,0.10);--green-border:rgba(63,191,127,0.3);
+  --red:#e05545;--red-dim:rgba(224,85,69,0.10);
+  --teal:#2ec4b6;--teal-dim:rgba(46,196,182,0.10);--teal-border:rgba(46,196,182,0.35);
+  --blue:#3b82f6;--blue-dim:rgba(59,130,246,0.10);--blue-border:rgba(59,130,246,0.35);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.10);--purple-border:rgba(167,139,250,0.35);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.10);--amber-border:rgba(245,158,11,0.3);
+}
+@media print{
+  :root{--navy:#fff;--dark:#fff;--panel:#f8f8f8;--steel:#ddd;
+  --gold:#8b6914;--gold-light:#5a4510;--text:#1a1a1a;--text-sec:#555;--white:#000;}
+  .page{box-shadow:none} .conf-strip{background:#eee!important;color:#666!important}
+  .section{page-break-inside:avoid}
+}
+body{background:var(--navy);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.68;font-size:14px;}
+.page{max-width:880px;margin:0 auto;background:var(--dark);min-height:100vh;}
+.conf-strip{background:var(--steel);padding:6px 40px;font-size:9.5px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-sec);display:flex;justify-content:space-between;}
+.header-bar{background:linear-gradient(160deg,#1a2a40 0%,#0d1824 100%);padding:36px 40px 32px;border-bottom:2px solid var(--gold);}
+.org-badges{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.badge{padding:3px 10px;font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+.badge-gold{background:var(--gold);color:var(--navy);}
+.badge-teal{background:var(--teal);color:var(--navy);}
+.badge-blue{background:var(--blue);color:#fff;}
+.badge-green{background:var(--green);color:var(--navy);}
+.badge-purple{background:var(--purple);color:var(--navy);}
+h1{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;color:var(--white);line-height:1.22;margin-bottom:6px;}
+.subtitle{font-size:13.5px;color:var(--text-sec);}
+.meta-row{display:flex;gap:24px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(200,164,92,0.12);flex-wrap:wrap;}
+.meta-item{font-size:10.5px;color:var(--text-sec);}
+.meta-item strong{color:var(--gold-light);font-weight:600;}
+.content{padding:0 40px 50px;}
+.section{padding-top:36px;padding-bottom:8px;}
+.section-label{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--gold-border);}
+.section-label.teal{color:var(--teal);}
+.section-label.teal::after{background:var(--teal-border);}
+.section-label.blue{color:var(--blue);}
+.section-label.blue::after{background:var(--blue-border);}
+.section-label.purple{color:var(--purple);}
+.section-label.purple::after{background:var(--purple-border);}
+.section-label.green{color:var(--green);}
+.section-label.green::after{background:var(--green-border);}
+h2{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--white);margin-bottom:12px;line-height:1.28;}
+h3{font-size:14px;font-weight:600;color:var(--gold-light);margin-bottom:8px;margin-top:20px;}
+p{margin-bottom:12px;line-height:1.72;}
+p.lead{font-size:14.5px;color:var(--white);}
+.src{font-size:9.5px;color:var(--text-sec);font-style:italic;margin-top:-8px;}
+/* ── LINE CARD ── */
+.line-card{border-radius:0;padding:24px;margin:16px 0;position:relative;}
+.line-card.line1{background:var(--teal-dim);border:1px solid var(--teal-border);}
+.line-card.line2{background:var(--blue-dim);border:1px solid var(--blue-border);}
+.line-card.line3{background:var(--purple-dim);border:1px solid var(--purple-border);}
+.line-card.line4{background:var(--gold-dim);border:1px solid var(--gold-border);}
+.line-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.line-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;line-height:1;}
+.line-num.l1{color:var(--teal);}
+.line-num.l2{color:var(--blue);}
+.line-num.l3{color:var(--purple);}
+.line-num.l4{color:var(--gold);}
+.line-meta{flex:1;}
+.line-title{font-size:15px;font-weight:600;color:var(--white);margin-bottom:2px;}
+.line-audience{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:600;}
+.line-audience.l1{color:var(--teal);}
+.line-audience.l2{color:var(--blue);}
+.line-audience.l3{color:var(--purple);}
+.line-audience.l4{color:var(--gold);}
+.line-urgency{font-size:9px;font-weight:700;letter-spacing:0.5px;padding:2px 8px;text-transform:uppercase;}
+.urgency-now{background:var(--teal-dim);color:var(--teal);border:1px solid var(--teal-border);}
+.urgency-soon{background:var(--amber-dim);color:var(--amber);border:1px solid var(--amber-border);}
+.urgency-strategic{background:var(--purple-dim);color:var(--purple);border:1px solid var(--purple-border);}
+.urgency-critical{background:var(--red-dim);color:var(--red);border:1px solid rgba(224,85,69,0.3);}
+.line-card p{font-size:13px;margin-bottom:8px;}
+.line-card ul{padding-left:18px;margin-bottom:10px;}
+.line-card li{font-size:13px;margin-bottom:5px;color:var(--text);}
+/* ── FLOW DIAGRAM ── */
+.flow{background:var(--panel);border:1px solid var(--gold-border);padding:24px 20px;margin:20px 0;position:relative;}
+.flow::before{content:attr(data-label);position:absolute;top:-10px;left:16px;background:var(--gold);color:var(--navy);font-size:8.5px;font-weight:700;letter-spacing:1.5px;padding:2px 10px;}
+.flow.teal::before{background:var(--teal);}
+.flow.blue::before{background:var(--blue);color:#fff;}
+.flow.red::before{background:var(--red);color:#fff;}
+.flow-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:12px;}
+.f-box{flex:1;min-width:120px;background:var(--dark);border:1px solid var(--steel);padding:12px 10px;text-align:center;}
+.f-box.broken{border-color:rgba(224,85,69,0.5);background:var(--red-dim);}
+.f-box.solution{border-color:var(--gold-border);background:var(--gold-dim);}
+.f-num{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-sec);margin-bottom:4px;}
+.f-name{font-size:12px;font-weight:600;color:var(--white);}
+.f-desc{font-size:10px;color:var(--text-sec);margin-top:3px;line-height:1.35;}
+.f-arrow{font-size:16px;color:var(--gold);padding:0 2px;flex-shrink:0;}
+.f-arrow.broken{color:var(--red);}
+/* ── DATA TABLE ── */
+.data-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:12.5px;}
+.data-table th{background:var(--panel);color:var(--gold-light);font-weight:600;font-size:9.5px;text-transform:uppercase;letter-spacing:0.5px;padding:10px 12px;text-align:left;border-bottom:1px solid var(--steel);}
+.data-table td{padding:9px 12px;border-bottom:1px solid rgba(45,58,74,0.5);color:var(--text);}
+.data-table tr:last-child td{border-bottom:none;}
+.tag-ok{display:inline-block;font-size:8px;font-weight:700;padding:2px 6px;background:var(--green-dim);color:var(--green);}
+.tag-warn{display:inline-block;font-size:8px;font-weight:700;padding:2px 6px;background:var(--amber-dim);color:var(--amber);}
+.tag-no{display:inline-block;font-size:8px;font-weight:700;padding:2px 6px;background:var(--red-dim);color:var(--red);}
+.tag-key{display:inline-block;font-size:8px;font-weight:700;padding:2px 6px;background:var(--blue-dim);color:var(--blue);}
+/* ── HIGHLIGHT ── */
+.hl{background:var(--gold-dim);border:1px solid var(--gold-border);padding:18px 22px;margin:16px 0;}
+.hl p{color:var(--white);font-size:13px;margin-bottom:6px;}
+.hl p:last-child{margin-bottom:0;}
+.hl-teal{background:var(--teal-dim);border-color:var(--teal-border);}
+.hl-blue{background:var(--blue-dim);border-color:var(--blue-border);}
+.hl-red{background:var(--red-dim);border:1px solid rgba(224,85,69,0.25);}
+/* ── OVERVIEW GRID ── */
+.lines-overview{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
+.lo-card{padding:16px;border:1px solid var(--steel);}
+.lo-card .lo-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;line-height:1;margin-bottom:4px;}
+.lo-card .lo-title{font-size:12px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.lo-card .lo-who{font-size:10px;color:var(--text-sec);}
+.lo-card .lo-when{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:6px;}
+/* ── METRICS ── */
+.m3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;}
+.mc{background:var(--panel);border:1px solid var(--steel);padding:16px 12px;text-align:center;}
+.mc .n{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--gold);line-height:1;}
+.mc .u{font-size:9.5px;color:var(--text-sec);font-weight:500;margin-top:2px;}
+.mc .l{font-size:9px;color:var(--text-sec);margin-top:5px;line-height:1.35;}
+.doc-footer{margin-top:40px;padding:20px 40px;border-top:1px solid var(--steel);display:flex;justify-content:space-between;font-size:10px;color:var(--text-sec);}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="conf-strip">
+  <span>Підготовчий брифінг для стратегічної зустрічі НБУ · квітень 2026</span>
+  <span>Конфіденційно · Внутрішнє використання</span>
+</div>
+
+<div class="header-bar">
+  <div class="org-badges">
+    <span class="badge badge-gold">FEEL Again</span>
+    <span class="badge badge-teal">НБУ · Стратегія</span>
+    <span class="badge badge-blue">World Bank HEAL+THRIVE</span>
+    <span class="badge badge-green">Хартія ветеранів</span>
+  </div>
+  <h1>Чотири лінії комунікації:<br>НБУ як центральна вісь стратегії</h1>
+  <div class="subtitle">Від пілоту в банківських відділеннях до розблокування ресурсів THRIVE через цифровий бас</div>
+  <div class="meta-row">
+    <div class="meta-item"><strong>Версія:</strong> 3.0</div>
+    <div class="meta-item"><strong>Дата:</strong> Квітень 2026</div>
+    <div class="meta-item"><strong>Зустріч:</strong> Головний стратег НБУ</div>
+    <div class="meta-item"><strong>Оновлено:</strong> ISR WB P180245 (вер. 2025) · THRIVE $454M підтверджено</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ── OVERVIEW ── -->
+<div class="section">
+  <div class="section-label">Карта комунікацій</div>
+  <h2>Одна зустріч — чотири напрямки руху</h2>
+  <p class="lead">Стратег НБУ — центральний вузол. Від нього розходяться чотири лінії, і у кожної свій аргумент, свій документ, свій горизонт.</p>
+  <!-- CONTEXT STATS -->
+  <div class="m3" style="margin-bottom:20px;">
+    <div class="mc"><div class="n">3.9M</div><div class="u">потребують клінічної допомоги</div><div class="l">Lancet Commission 2023 · WHO Mental Health Atlas</div></div>
+    <div class="mc"><div class="n">74%</div><div class="u">treatment gap серед ВПО</div><div class="l">Відсоток осіб без будь-якої допомоги</div></div>
+    <div class="mc"><div class="n">~$8B</div><div class="u">втрати ВВП на рік</div><div class="l">5% ВВП щорічно від ментального нездоров'я</div></div>
+  </div>
+  <div class="hl hl-red" style="margin-bottom:20px;">
+    <p><strong>Парадокс навчання (дані з платформ):</strong> WHO mhGAP online навчила 117,652 осіб — кількість практикуючих: не вимірюється. Supervised-курс: 700 навчених → лише 42 практикують (6% конверсія). «ТИ ЯК?»: 400,000 навчених → не вимірюється. Проблема не у тренінгах — у відсутності цифрової інфраструктури, що з'єднує фахівця, пацієнта та платіж.</p>
+  </div>
+  <div class="lines-overview">
+    <div class="lo-card" style="border-color:var(--teal-border);">
+      <div class="lo-num" style="color:var(--teal);">1</div>
+      <div class="lo-title">Державні банки: HR/CSR пілот</div>
+      <div class="lo-who">→ CISO, HR-директор, CSR-офіс</div>
+      <div class="lo-when urgency-now">Реактивно · Відразу після зустрічі</div>
+    </div>
+    <div class="lo-card" style="border-color:var(--blue-border);">
+      <div class="lo-num" style="color:var(--blue);">2</div>
+      <div class="lo-title">Фонд ветеранів: структурне розширення</div>
+      <div class="lo-who">→ НБУ + WB · Правління Хартії</div>
+      <div class="lo-when urgency-soon">2–4 місяці</div>
+    </div>
+    <div class="lo-card" style="border-color:var(--purple-border);">
+      <div class="lo-num" style="color:var(--purple);">3</div>
+      <div class="lo-title">Mental Health Economic Index</div>
+      <div class="lo-who">→ Особисто стратег + КНУ Шевченка</div>
+      <div class="lo-when urgency-strategic">Стратегічно · 3–12 місяців</div>
+    </div>
+    <div class="lo-card" style="border-color:var(--gold-border);">
+      <div class="lo-num" style="color:var(--gold);">4</div>
+      <div class="lo-title">WB HEAL+THRIVE: цифровий бас</div>
+      <div class="lo-who">→ НБУ → Task Team Leader WB</div>
+      <div class="lo-when urgency-critical">Критично · 8 місяців до закриття HEAL</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- ── LINE 1 ── -->
+<div class="section">
+  <div class="section-label teal">Лінія 1 · Реактивно</div>
+  <div class="line-card line1">
+    <div class="line-header">
+      <div class="line-num l1">1</div>
+      <div class="line-meta">
+        <div class="line-title">Психолог у кожному відділенні — HR/CSR пілот для державних банків</div>
+        <div class="line-audience l1">Аудиторія: HR-директори, CSR-офіси, підписанти Хартії ветеранів</div>
+      </div>
+      <span class="line-urgency urgency-now">Відразу</span>
+    </div>
+    <p><strong>Чому реактивно:</strong> Стратег, швидше за все, перешле матеріали напряму до банків ще до вашої наступної розмови. Йому потрібно мати що переслати — одна сторінка з цифрами і конкретним кроком.</p>
+    <p><strong>Аргумент для банку:</strong> 200,000 працівників фінансового сектору. Guidance Note ЄБРР вже вимагає "trigger-free середовища" і "mental health support" — але жодного конкретного інструменту не дає. FEEL Again дає конкретний продукт: Train-for-Care.</p>
+  </div>
+
+  <h3>Модель Train-for-Care для банківського сектору</h3>
+  <div class="flow teal" data-label="МЕХАНІЗМ · TRAIN-FOR-CARE × БАНК">
+    <div class="flow-row">
+      <div class="f-box"><div class="f-num">Інвестиція</div><div class="f-name">$90,000</div><div class="f-desc">Навчання 20 психологів. mhGAP + EMDR + Bravemind VR</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box"><div class="f-num">Розміщення</div><div class="f-name">Відділення</div><div class="f-desc">Кабінет у банку-підписанті Хартії. Без CAPEX для банку</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box"><div class="f-num">Клієнти</div><div class="f-name">Співробітники<br>+ ветерани</div><div class="f-desc">12 сесій / бенефіціар. Оплата post-factum через escrow</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box solution"><div class="f-num">ROI</div><div class="f-name">2.2×</div><div class="f-desc">250 бенеф. × $800 ринкова ціна = $200K ринкової вартості на $90K вкладення</div></div>
+    </div>
+    <p style="font-size:11px;color:var(--text-sec);padding-top:10px;border-top:1px dashed var(--teal-border);">
+      Формула: 20 фахівців × 150 годин pro-bono ÷ 12 сесій/бенефіціар = 250 додаткових. Ринкова ціна WHO: 16 сесій × $50/год = $800/особу.
+    </p>
+  </div>
+
+  <div class="m3">
+    <div class="mc"><div class="n">200K+</div><div class="u">працівників банків</div><div class="l">перша когорта клієнтів без залучення</div></div>
+    <div class="mc"><div class="n">38</div><div class="u">підписантів Хартії</div><div class="l">вже зобов'язалися — немає чим виконувати</div></div>
+    <div class="mc"><div class="n">€250M</div><div class="u">гарантії ЄБРР</div><div class="l">Veterans Reintegration для першого банку-партнера</div></div>
+  </div>
+
+  <div class="hl hl-teal">
+    <p><strong>Що дати банку в руки:</strong> одну сторінку "Психолог у відділенні — модель фінансування та KPI". Там має бути: вартість входу ($90K або co-finance), що отримує банк (compliance з Хартією, нові ФОП-клієнти, ESG-звітність), що вимірюється (кількість сесій, sick days до/після, ветеранська база). Документ робиться окремо від цього брифінгу.</p>
+  </div>
+
+  <h3>Мультиплікатор: за межі банківського сектору</h3>
+  <p>Якщо пілот дає верифіковані показники від НБУ — ця модель розповсюджується на <strong>всіх підписантів Хартії стійкості людського капіталу</strong> (HCR Charter, Рим, липень 2025): Метінвест, PrivatBank, DTEK, Нафтогаз + 100+ компаній. Кожна має HR-бюджет. Жодна не має інструменту. НБУ-верифікований показник — це ключ до корпоративного масштабу.</p>
+
+  <div class="hl hl-teal">
+    <p><strong>Позиціонування для банку:</strong> Традиційна модель гуманітарної допомоги — 2-8% локалізація (ціль 25%), ~30% адмін overhead, фінансуються процеси. FEEL Again: 100% прямо до місцевого провайдера, 7%→3% комісія, фінансуються результати. Для ESG-звітності банку: автоматичний IATI стандарт замість 450+ ручних Excel-таблиць.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- ── LINE 2 ── -->
+<div class="section">
+  <div class="section-label blue">Лінія 2 · Фонд</div>
+  <div class="line-card line2">
+    <div class="line-header">
+      <div class="line-num l2">2</div>
+      <div class="line-meta">
+        <div class="line-title">Фонд ветеранів: зробити його структурним для MHPSS</div>
+        <div class="line-audience l2">Аудиторія: НБУ + WB · Правління фонду · підписанти Хартії</div>
+      </div>
+      <span class="line-urgency urgency-soon">2–4 місяці</span>
+    </div>
+    <p>Гіпотеза (не перевірена): є фонд/механізм, через який НБУ разом з WB виконує Хартію і кредитує ветеранів. Якщо це так, то є потенціал його структурно розширити — зробити MHPSS-funding arm для всіх підписантів.</p>
+  </div>
+
+  <div class="hl">
+    <p><strong>⚠ Потрібна верифікація перед зустріччю:</strong> Дізнатися точну назву фонду, механізм його поповнення, і хто є beneficiary — банки чи ветерани напряму. Без цього лінія 2 залишається гіпотезою. На зустрічі — запитати, не стверджувати.</p>
+  </div>
+
+  <h3>Пропозиція (якщо фонд існує і спрацьовує логіка)</h3>
+  <p>Розширити мандат фонду — додати цільове наповнення на оплату MHPSS-сесій через інфраструктуру FEEL Again. Механізм: банки-підписанти Хартії відраховують % від EAP/CSR-бюджету → фонд акумулює → FEEL Again розподіляє post-factum, тільки після верифікованої сесії → фахівець-ФОП отримує на картковий рахунок у тому ж банку.</p>
+  <p>Для WB це цікаво тому, що підключається private sector co-funding, і це відповідає логіці blended finance, яку WB активно просуває у frameworks для Ukraine Recovery.</p>
+
+  <table class="data-table">
+    <thead><tr><th>Учасник</th><th>Що вносить</th><th>Що отримує</th></tr></thead>
+    <tbody>
+      <tr><td>Банк-підписант Хартії</td><td>% від EAP/CSR-бюджету у фонд</td><td>Compliance-звітність ЄБРР, нові ФОП-клієнти, ESG-рейтинг</td></tr>
+      <tr><td>НБУ</td><td>Статус custodian, нагляд, регуляторне вікно (Sandbox №39)</td><td>Дані для MH Index, лідерство в реалізації Хартії</td></tr>
+      <tr><td>WB</td><td>Co-financing, технічна допомога</td><td>Верифікований outcomes-based channel для Ukraine Recovery</td></tr>
+      <tr><td>FEEL Again</td><td>Інфраструктура платежів і верифікації</td><td>3.5% комісія з потоків (SaaS), дані для індексу</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- ── LINE 3 ── -->
+<div class="section">
+  <div class="section-label purple">Лінія 3 · Стратегічна</div>
+  <div class="line-card line3">
+    <div class="line-header">
+      <div class="line-num l3">3</div>
+      <div class="line-meta">
+        <div class="line-title">Mental Health Economic Index: НБУ як data custodian</div>
+        <div class="line-audience l3">Аудиторія: Особисто стратег · КНУ Шевченка · потенційно Мінекономіки</div>
+      </div>
+      <span class="line-urgency urgency-strategic">Стратегічно</span>
+    </div>
+    <p>Це лінія, яка апелює до нього як до людини з розумінням психології і стратегічним мисленням. Не проєкт — інтелектуальний актив, що залишається в НБУ.</p>
+  </div>
+
+  <h3>Ідея: перший у світі індекс на основі реальних фінансових потоків</h3>
+  <p>OECD оцінює вплив ментального здоров'я на ВВП у <strong>4%</strong> (~$10–28B для України). Але ця оцінка базується на методологічних моделях, не на реальних транзакціях. Жодна країна не має інструменту, який вимірює вплив MH через живі фінансові потоки банківської системи.</p>
+  <p>НБУ бачить усі транзакції. FEEL Again — це MHPSS-платіжний шар. Якщо ці дві системи з'єднані — виникає: кількість MHPSS-сесій × регіон × ФОП-реєстрація × зайнятість до/після × кредитна активність. Тобто перший в Україні (і потенційно у світі) кількісний зв'язок між ментальним здоров'ям і продуктивністю через банківські дані.</p>
+
+  <div class="hl" style="background:var(--purple-dim);border-color:var(--purple-border);">
+    <p><strong>Для стратега особисто:</strong> "Ми пропонуємо не консультацію — ми пропонуємо спільне дослідження, де НБУ є data custodian, КНУ Шевченка — науковий партнер, і результатом є перший в Україні Mental Health Economic Index. Вартість для НБУ — час 2–3 спеціалістів і доступ до агрегованих транзакційних даних. Горизонт: 3–4 місяці до першого звіту."</p>
+    <p><strong>Що це дає НБУ:</strong> інтелектуальний актив у діалозі з МФІ (WB, ЄБРР, МВФ). Інструмент, якого не має жоден центробанк. Публікація у міжнародному виданні — репутація.</p>
+  </div>
+
+  <h3>Ланцюг до Мінекономіки</h3>
+  <p>Якщо індекс підтверджує 2–4% ВВП-ефект через верифіковані дані (а не модель) — це стає аргументом для Мінекономіки включити MH як показник у регіональне планування відновлення. А регіональне відновлення = умова для кредитів Світового Банку на реконструкцію. Тобто лінія 3 є стратегічним foundation для всього іншого через 3–5 років.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- ── LINE 4 ── -->
+<div class="section">
+  <div class="section-label">Лінія 4 · Критично</div>
+  <div class="line-card line4">
+    <div class="line-header">
+      <div class="line-num l4">4</div>
+      <div class="line-meta">
+        <div class="line-title">WB HEAL+THRIVE: цифровий бас розблоковує заморожені ресурси</div>
+        <div class="line-audience l4">Аудиторія: Стратег НБУ → Task Team Leader WB · МОЗ</div>
+      </div>
+      <span class="line-urgency urgency-critical">8 місяців до закриття HEAL</span>
+    </div>
+    <p><strong>Це найсильніший аргумент в усій стратегії, бо він конкретний і верифікований.</strong> Не "нам потрібні гроші" — а "ваші вже виділені гроші зараз не рухаються через структурний gap, і ми знаємо як це виправити."</p>
+  </div>
+
+  <h3>Проблема: KoBoToolbox → НСЗУ gap</h3>
+  <div class="flow red" data-label="СТРУКТУРНА ПРОБЛЕМА · HEAL+THRIVE">
+    <div class="flow-row">
+      <div class="f-box"><div class="f-num">HEAL фінансує</div><div class="f-name">Мобільні бригади</div><div class="f-desc">Component 1: 670K людей охоплено (214% від плану)</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box"><div class="f-num">Звітність</div><div class="f-name">KoBoToolbox</div><div class="f-desc">WHO/UN humanitarian standard. Дані в humanitarian silo</div></div>
+      <div class="f-arrow broken">✗</div>
+      <div class="f-box broken"><div class="f-num">Немає інтеграції</div><div class="f-name">НСЗУ</div><div class="f-desc">Державна база даних пацієнтів. Відсутня автоматична передача з KoBo</div></div>
+      <div class="f-arrow broken">✗</div>
+      <div class="f-box broken"><div class="f-num">THRIVE не платить</div><div class="f-name">Ресурси заморожені</div><div class="f-desc">Тригер виплати = запис у НСЗУ. Запису немає → кошти стоять</div></div>
+    </div>
+    <p style="font-size:11px;color:var(--red);padding-top:10px;border-top:1px dashed rgba(224,85,69,0.3);">
+      Це пояснює чому Component 4 (Digitalization) показує PARTIAL при перевиконаних Component 1 і 2 — робота зроблена, але дані не верифіковані у системі, яка тригерить платежі.
+    </p>
+  </div>
+
+  <h3>Рішення: FEEL Again Digital Bus</h3>
+  <div class="flow" data-label="РІШЕННЯ · FEEL AGAIN DIGITAL BUS">
+    <div class="flow-row">
+      <div class="f-box"><div class="f-num">Джерело</div><div class="f-name">KoBoToolbox</div><div class="f-desc">Humanitarian cluster data (WHO, OCHA, REACH)</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box solution"><div class="f-num">FEEL Again Bus</div><div class="f-name">FHIR R4<br>трансформація</div><div class="f-desc">HL7 FHIR R4 конвертація + deduplication + verification layer</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box"><div class="f-num">Ціль</div><div class="f-name">НСЗУ / ЕСОЗ</div><div class="f-desc">Державний реєстр. Запис з'явився → тригер для THRIVE</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box solution"><div class="f-num">Результат</div><div class="f-name">THRIVE платить</div><div class="f-desc">Ресурси WB релізуються за кожного верифікованого пацієнта</div></div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <p><strong>Чому це потрібно донести через НБУ до WB:</strong> Task Team Leader HEAL — це той, хто вирішує закупівлі Component 4. Але він у Вашингтоні. Стратег НБУ, який "напряму контактує з WB" — це короткий шлях до правильного вуха. Прохання до стратега: "Познайомте нас з Task Team Leader HEAL або допоможіть нам стати в чергу на Business Outreach."</p>
+  </div>
+
+  <h3>Підтверджені дані WB (ISR P180245, вересень 2025)</h3>
+  <table class="data-table">
+    <thead><tr><th>Факт</th><th>Джерело</th><th>Що це означає для нас</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Component 4 "Digitalization":</strong> 0 з 4 цільових закладів capacity-building запущено. Але telemedicine: 328 закладів (ціль 50 — перевиконано у 6.5×)</td><td>ISR P180245 Seq.6, Sep 2025 — офіційний</td><td><span class="tag-key">Вікно ще відкрите</span></td></tr>
+      <tr><td><strong>MH services PBC: $25M allocated — статус "Not Due"</strong>. Ціль 500K досягнута (624,464 реальних), але верифікація/тригер не запущені</td><td>ISR P180245 Seq.6 · PBC таблиця</td><td><span class="tag-warn">Гроші виділені — не рухаються</span></td></tr>
+      <tr><td>Component 1 (MH + rehab): 624K охоплено MH (125% від цілі). 670K реабілітацій (214%)</td><td>ISR P180245 Seq.6</td><td><span class="tag-ok">Фізична робота зроблена</span></td></tr>
+      <tr><td>Загальний undisbursed: IBRD $41.68M + TF $39M = ~$80.7M ще не освоєно з $227.5M</td><td>ISR P180245 · Disbursements table</td><td><span class="tag-key">Залишок до грудня 2026</span></td></tr>
+      <tr><td><strong>HEAL закривається: 23 грудня 2026</strong></td><td>ISR P180245 · Key Dates</td><td><span class="tag-warn">~8 місяців</span></td></tr>
+      <tr><td><strong>THRIVE Ukraine: $454M підписано грудень 2024.</strong> DLI-механізм (Disbursement Linked Indicators). Тригер = записи в eHealth/НСЗУ</td><td>WB press-release 09.12.2024 · THRIVE project page</td><td><span class="tag-key">DLI не тригерується без НСЗУ-запису</span></td></tr>
+      <tr><td>ЄСОЗ (Трембіта): державна система обміну даними, HL7 FHIR R4 стандарт. Humanitarian silo (KoBoToolbox) НЕ підключений до Трембіти</td><td>FEEL Again Architecture · МОЗ технічні вимоги</td><td><span class="tag-warn">Gap підтверджено</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Повний технічний ланцюг (5 етапів)</h3>
+  <div class="flow" data-label="АРХІТЕКТУРА · SEQUENTIAL DATA & FINANCIAL FLOW">
+    <div class="flow-row">
+      <div class="f-box"><div class="f-num">Етап 1</div><div class="f-name">Trigger & Entry</div><div class="f-desc">PCL-5 (ПТСР) + PHQ-9 скринінг. Ветеран через додаток. Результат активує ланцюг.</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box solution"><div class="f-num">Етап 2</div><div class="f-name">Digital Bus</div><div class="f-desc">FEEL API Bus (Enkinu/Higheractix). Дія.ID верифікація. Anti-fraud (швидкість сесії + гео). HL7 FHIR R4.</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box solution"><div class="f-num">Етап 3</div><div class="f-name">Immutable Ledger</div><div class="f-desc">Qouroom: хеш транзакції, Proof of Service. Actor + Payload Hashes. Аудит-трейл.</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box"><div class="f-num">Етап 4</div><div class="f-name">ЄСОЗ / Трембіта</div><div class="f-desc">HL7 FHIR R4 → НСЗУ. Автоматично: IATI/ActivityInfo для донорів. Легалізація немедичних даних.</div></div>
+      <div class="f-arrow">→</div>
+      <div class="f-box solution"><div class="f-num">Етап 5</div><div class="f-name">THRIVE · DLI</div><div class="f-desc">Запис у НСЗУ → DLI тригер → $454M THRIVE релізується. НБУ: Mental Health Index. ↓ кредитний ризик.</div></div>
+    </div>
+    <p style="font-size:11px;color:var(--text-sec);padding-top:10px;border-top:1px dashed var(--gold-border);">
+      Переваги: -40% адмін-навантаження на фахівця · фахівець вносить дані один раз · система автоматично маршрутизує в державні та гуманітарні реєстри одночасно.
+    </p>
+  </div>
+
+  <h3>Конкретне прохання до стратега НБУ щодо WB</h3>
+  <div class="hl hl-blue">
+    <p><strong>Варіант А:</strong> "Чи можете ви познайомити нас з Task Team Leader проєкту HEAL (P180245) або з їхнім офісом у Києві? Ми маємо конкретну технічну пропозицію під Component 4."</p>
+    <p><strong>Варіант Б:</strong> "НБУ як implementing partner (фінансовий сектор) міг би підтримати нашу заявку як MH payment infrastructure vendor — чи є такий механізм?"</p>
+    <p><strong>Не говорити:</strong> "нам потрібне фінансування" — говорити: "ми розблоковуємо ваші вже виділені кошти".</p>
+  </div>
+</div>
+
+<!-- ── ECOSYSTEM ── -->
+<div class="section">
+  <div class="section-label green">Позиціонування в екосистемі</div>
+  <h2>FEEL Again як рейки, а не потяг</h2>
+  <p class="lead">FEEL Again не надає терапію і не наймає психологів. Це фінансові та цифрові рейки — як Visa/Mastercard для MHPSS. Кожен гравець в екосистемі доповнює, а не конкурує.</p>
+  <table class="data-table">
+    <thead><tr><th>Гравець</th><th>Роль</th><th>Що НЕ робить</th></tr></thead>
+    <tbody>
+      <tr><td><strong>«ТИ ЯК?»</strong></td><td>Будує національну обізнаність та десигматизацію. 400,000 навчених.</td><td>Не фінансує сесії, не верифікує практику</td></tr>
+      <tr><td><strong>HEAL P180245</strong></td><td>Будує фізичну інфраструктуру: 8,201 HeRAMS фахівців, мобільні бригади, заклади.</td><td>Не вирішує KoBoToolbox→НСЗУ gap</td></tr>
+      <tr><td><strong>WHO</strong></td><td>Встановлює клінічні стандарти та протоколи (mhGAP, PCL-5, PHQ-9).</td><td>Не маршрутизує пацієнтів, не платить фахівцям</td></tr>
+      <tr><td><strong style="color:var(--gold);">FEEL Again</strong></td><td><strong>Цифровий роутер: маршрутизує пацієнтів + фінансує сесії через Smart Clearing. HL7 FHIR R4 → ЄСОЗ/Трембіта.</strong></td><td>Не є провайдером терапії</td></tr>
+      <tr><td><strong>THRIVE $454M</strong></td><td>Платить за підтверджені результати через DLI. Тригер = НСЗУ-запис.</td><td>Не фінансує без верифікованого запису</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--text-sec);margin-top:8px;">Ключовий аргумент для НБУ: без FEEL Again — «ТИ ЯК?» генерує попит, HEAL будує capacity, WHO дає стандарти, а THRIVE не платить. Усі 4 інвестиції зависають у повітрі через відсутність routing layer.</p>
+</div>
+
+<!-- ── DOCUMENT PLAN ── -->
+<div class="section">
+  <div class="section-label">Документи</div>
+  <h2>Що є і що треба підготувати</h2>
+  <table class="data-table">
+    <thead><tr><th>Лінія</th><th>Документ</th><th>Статус</th><th>Формат</th></tr></thead>
+    <tbody>
+      <tr><td>Всі</td><td><strong>Digital Infrastructure PPTX</strong> — 15 слайдів, повна архітектура</td><td><span class="tag-ok">Готово · Відправити колегам</span></td><td>PPTX + PDF</td></tr>
+      <tr><td>1</td><td>"Психолог у відділенні" — одна сторінка для банку</td><td><span class="tag-warn">Потрібно зробити</span></td><td>1 стор. PDF, тільки цифри і схема</td></tr>
+      <tr><td>2</td><td>Питання для верифікації фонду</td><td><span class="tag-warn">До зустрічі</span></td><td>Внутрішній нотаток</td></tr>
+      <tr><td>3</td><td>Concept Note: Mental Health Economic Index</td><td><span class="tag-warn">Потрібно</span></td><td>2–3 стор., академічний тон</td></tr>
+      <tr><td>4</td><td>Technical Brief: KoBoToolbox→НСЗУ gap + цифровий бас</td><td><span class="tag-warn">Після зустрічі</span></td><td>4–5 стор., технічна мова для WB TTL</td></tr>
+      <tr><td>Портал</td><td>feel-portal.pages.dev — Programme Operations Matrix</td><td><span class="tag-ok">Живий</span></td><td>SPA, блендед фінанс калькулятор</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ── FOOTER ── -->
+<div class="doc-footer">
+  <div>FEEL Again Programme · alexezav@gmail.com · Квітень 2026</div>
+  <div>Конфіденційно · Підготовчий документ для внутрішнього використання</div>
+  <div>Джерела: WB ISR P180245 Seq.6 (Sep 2025, офіційний) · WB THRIVE press-release 09.12.2024 · Lancet Commission 2023 · WHO Mental Health Atlas · HeRAMS 2024 · НБУ Постанова №39/2023</div>
+</div>
+
+</div><!-- content -->
+</div><!-- page -->
+</body>
+</html>
